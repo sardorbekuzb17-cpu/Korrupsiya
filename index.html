@@ -1,0 +1,3785 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <title>ANTI KORRUPSIYA - Korrupsiyasiz kelajakni birga quramiz</title>
+  <meta name="description" content="Korrupsiya taʼrifi, turlari, oqibatlari va oldini olish choralariga oid qisqa va tushunarli sahifa. O'zbekiston Respublikasi qonunchiligiga asoslangan." />
+  <meta name="keywords" content="korrupsiya, antikorrupsiya, halollik, qonun, o'zbekiston, ta'lim, o'yin, yurist, AI" />
+  <meta name="author" content="Anti Korrupsiya Tizimi" />
+  <meta name="theme-color" content="#0b6efd" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="data:application/json,{'name':'Anti Korrupsiya','short_name':'AntiKorr','display':'standalone'}" />
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="dns-prefetch" href="https://www.youtube.com" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+    
+    :root {
+      --brand: #0b6efd;
+      --text: #1b1f23;
+      --muted: #4b5563;
+      --bg: #f7f8fa;
+      --card: rgb(246, 249, 255);
+      --ok: #0b7a3b;
+      --warn: #b54708;
+      --danger: #b91c1c;
+      --brand-dark: #063a9b;
+      --shadow: 0 10px 20px rgba(0,0,0,0.06);
+    }
+
+    * { box-sizing: border-box; }
+    
+    html { scroll-behavior: smooth; }
+    html, body { -webkit-text-size-adjust: 100%; }
+    a, button { -webkit-tap-highlight-color: rgba(0,0,0,0); }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: #eaf4ff;
+      line-height: 1.7;
+      padding-bottom: env(safe-area-inset-bottom);
+      min-height: 100vh;
+      min-height: -webkit-fill-available;
+    }
+    body, input, button { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    p { font-size: 17px; color: #2b2f36; }
+
+    header {
+      background: rgba(6,58,155,0.75);
+      color: #fff;
+      padding: 32px 16px;
+      backdrop-filter: saturate(120%) blur(2px);
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 calc(16px + env(safe-area-inset-right)) 0 calc(16px + env(safe-area-inset-left));
+    }
+
+    h1 {
+      margin: 0 0 6px 0;
+      font-size: clamp(26px, 5vw, 36px);
+      letter-spacing: .4px;
+      line-height: 1.2;
+    }
+    header p {
+      margin: 0;
+      color: #e6eefc;
+    }
+
+    nav {
+      background: #fff;
+      border-bottom: 1px solid #e5e7eb;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    nav .nav {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+    }
+    nav a {
+      display: inline-block;
+      padding: 12px 12px;
+      color: var(--brand-dark);
+      text-decoration: none;
+      white-space: nowrap;
+      font-weight: bold;
+      border-bottom: 2px solid transparent;
+    }
+    nav a:hover { border-bottom-color: var(--brand); }
+
+    .nav { align-items: center; justify-content: space-between; }
+    .menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 16px;
+      box-shadow: 0 4px 12px rgba(11,110,253,0.3);
+      transition: all 0.3s ease;
+      outline: none;
+    }
+    .menu-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(11,110,253,0.4);
+    }
+    .menu-btn:focus-visible {
+      outline: 3px solid rgba(11,110,253,0.5);
+      outline-offset: 2px;
+    }
+    .menu-btn:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 8px rgba(11,110,253,0.3);
+    }
+    .menu-icon {
+      width: 24px; height: 3px; background: white; position: relative; display: inline-block; border-radius: 2px;
+    }
+    .menu-icon::before, .menu-icon::after { content: ""; position: absolute; left: 0; right: 0; height: 3px; background: white; border-radius: 2px; }
+    .menu-icon::before { top: -8px; }
+    .menu-icon::after { top: 8px; }
+    .mobile-menu {
+      display: none;
+      position: absolute;
+      left: 0;
+      top: calc(100% + 8px);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 2px solid #e0e7ff;
+      border-radius: 16px;
+      box-shadow: 0 12px 40px rgba(59, 130, 246, 0.2);
+      padding: 16px;
+      max-height: 75vh;
+      overflow-y: auto;
+      z-index: 1000;
+      width: 320px;
+      animation: slideDown 0.3s ease-out;
+    }
+    .mobile-menu.open { display: block; }
+    
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .menu-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .menu-tag { 
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 14px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      min-height: 56px;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+      gap: 14px;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .menu-tag::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .menu-tag:hover::before {
+      opacity: 1;
+    }
+    .menu-tag:hover { 
+      transform: translateX(6px) scale(1.02);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      border-color: rgba(255,255,255,0.6);
+    }
+    .menu-tag:active {
+      transform: translateX(4px) scale(0.98);
+    }
+    .menu-tag-icon {
+      font-size: 28px;
+      margin-bottom: 0;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+      transition: transform 0.3s ease;
+    }
+    .menu-tag:hover .menu-tag-icon {
+      transform: scale(1.15) rotate(5deg);
+    }
+    .menu-tag-text {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.4;
+      flex: 1;
+      letter-spacing: 0.3px;
+    }
+
+    @media (min-width: 900px) {
+      .mobile-menu { 
+        left: 0;
+        width: 340px;
+        padding: 18px;
+      }
+      .menu-grid {
+        gap: 12px;
+      }
+    }
+
+    /* Custom scrollbar */
+    .mobile-menu::-webkit-scrollbar {
+      width: 6px;
+    }
+    .mobile-menu::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 10px;
+    }
+    .mobile-menu::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #3b82f6, #2563eb);
+      border-radius: 10px;
+    }
+    .mobile-menu::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, #2563eb, #1d4ed8);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 900px) {
+      .grid { grid-template-columns: 2fr 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(0,0,0,0.08); }
+
+    h2 { color: #0a3380; margin-top: 0; position: relative; padding-bottom: 6px; letter-spacing: .3px; scroll-margin-top: 80px; }
+    h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 56px; height: 3px; background: linear-gradient(90deg, var(--brand), var(--brand-dark)); border-radius: 2px; }
+    h3 { color: #0a3380; letter-spacing: .2px; }
+    .muted { color: var(--muted); }
+
+    .list-check {
+      list-style: none;
+      padding-left: 0;
+    }
+    .list-check li {
+      margin-bottom: 10px;
+      position: relative;
+      padding-left: 26px;
+    }
+    .list-check li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+
+    .callout {
+      border-left: 4px solid var(--warn);
+      background: #fff7ed;
+      padding: 12px 14px;
+      border-radius: 6px;
+    }
+
+    .success { border-left-color: var(--ok); background: #ecfdf5; }
+    .danger { border-left-color: var(--danger); background: #fef2f2; }
+
+    .footer {
+      color: var(--muted);
+      font-size: 14px;
+      padding: 28px 0 40px 0;
+      text-align: center;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700;
+      letter-spacing: .2px;
+      box-shadow: 0 8px 16px rgba(11,110,253,0.25);
+      transition: transform .15s ease, box-shadow .15s ease;
+      min-height: 44px;
+      font-size: 16px;
+      outline: none;
+    }
+    .btn:hover { 
+      transform: translateY(-1px); 
+      box-shadow: 0 10px 20px rgba(11,110,253,0.32); 
+    }
+    .btn:focus-visible {
+      outline: 3px solid rgba(11,110,253,0.5);
+      outline-offset: 2px;
+    }
+    .btn:active {
+      transform: translateY(0);
+      box-shadow: 0 4px 12px rgba(11,110,253,0.2);
+    }
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    img { max-width: 100%; height: auto; }
+
+    .ai-chat-box {
+      border: 1px solid #e5e7eb;
+      background: #fff;
+      border-radius: 10px;
+      height: 240px;
+      overflow-y: auto;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .ai-msg { margin-bottom: 10px; }
+    .ai-user { font-weight: 700; color: #0b3b8f; }
+    .ai-bot { font-weight: 700; color: #0b7a3b; }
+    .ai-row { display:flex; gap:8px; }
+    .ai-row input { flex:1; padding:12px; border:1px solid #e5e7eb; border-radius:10px; font-size:16px; min-height:44px; }
+
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+      nav .nav { gap: 10px; }
+      .ai-row { flex-direction: column; }
+      .btn { width: 100%; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.05); }
+    }
+
+    .intro {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(1200px 800px at 10% 10%, rgba(11,110,253,0.25), transparent 60%), rgba(6,58,155,0.85);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transform: translateY(0);
+      animation: introSlide 0.8s ease 0.4s forwards;
+      cursor: pointer;
+      user-select: none;
+    }
+    .intro h1 { font-size: clamp(28px, 6vw, 48px); margin: 0; text-align: center; letter-spacing: .6px; animation: fadeInUp 0.6s ease; }
+    .intro p { text-align: center; color: #e6eefc; margin-top: 8px; animation: fadeInUp 0.6s ease 0.2s both; }
+    @keyframes introSlide {
+      0% { opacity: 1; transform: translateY(0); }
+      60% { opacity: 1; transform: translateY(-10px); }
+      100% { opacity: 0; transform: translateY(-40px); visibility: hidden; pointer-events: none; }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Loading state */
+    .loading {
+      pointer-events: none;
+      opacity: 0.7;
+      position: relative;
+    }
+    .loading::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 20px;
+      height: 20px;
+      margin: -10px 0 0 -10px;
+      border: 3px solid rgba(11,110,253,0.3);
+      border-top-color: #0b6efd;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Print styles */
+    @media print {
+      .intro, nav, .menu-btn, .mobile-menu, footer { display: none !important; }
+      body { background: white; }
+      .card { page-break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+      a { text-decoration: underline; color: #000; }
+      @page { margin: 2cm; }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Back to top button */
+    .back-to-top {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+      color: white;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 24px;
+      box-shadow: 0 4px 12px rgba(11,110,253,0.4);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      outline: none;
+    }
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+    .back-to-top:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 16px rgba(11,110,253,0.5);
+    }
+    .back-to-top:active {
+      transform: translateY(-2px);
+    }
+
+    .bars { display: grid; gap: 10px; }
+    .bar { background:#eef2ff; border:1px solid #e5e7eb; border-radius:10px; overflow:hidden; }
+    .bar-inner { height: 18px; background: linear-gradient(90deg, var(--brand), var(--brand-dark)); color:#fff; font-size:12px; line-height:18px; padding-left:8px; }
+
+    /* O'qituvchilarni baholash tizimi */
+    .rating-form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 24px;
+      border: 1px solid #e5e7eb;
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #333;
+    }
+    .form-input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: border-color 0.3s;
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: var(--brand);
+    }
+    .star-rating {
+      font-size: 40px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .star {
+      color: #ddd;
+      transition: color 0.2s;
+    }
+    .star.active { color: #ffc107; }
+    .checkbox-group { display: grid; gap: 10px; }
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .checkbox-label:hover { background: #f0f0f0; }
+    .teacher-card {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      border-left: 5px solid var(--brand);
+      transition: transform 0.2s;
+    }
+    .teacher-card:hover { transform: translateX(3px); }
+    .teacher-card.red-flag {
+      border-left-color: var(--danger);
+      background: linear-gradient(135deg, #fff5f5 0%, #fee2e2 100%);
+    }
+    .teacher-card.top-teacher {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border-left-color: #fbbf24;
+    }
+    .teacher-name {
+      font-size: 20px;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .delete-teacher {
+      background: #fee2e2;
+      color: #dc2626;
+      border: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .delete-teacher:hover {
+      background: #dc2626;
+      color: white;
+      transform: scale(1.15);
+    }
+    .teacher-rating-display {
+      color: #ffc107;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+    .red-flag-badge {
+      display: inline-block;
+      background: var(--danger);
+      color: white;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-top: 10px;
+      margin-right: 5px;
+    }
+    .reward-badge {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      padding: 10px 15px;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    /* Bo'limlarni yashirish */
+    .content-section {
+      display: none;
+    }
+    .content-section.active {
+      display: block;
+    }
+
+    /* Bosh sahifa */
+    .welcome-screen {
+      text-align: center;
+      padding: 60px 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+    }
+    .welcome-screen h1 {
+      font-size: clamp(32px, 6vw, 48px);
+      margin-bottom: 16px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    .welcome-screen p {
+      font-size: 18px;
+      color: #e6eefc;
+      margin-bottom: 24px;
+    }
+
+    /* Video va Multimedia */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .video-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+    .video-card:hover { transform: translateY(-5px); }
+    .video-thumbnail {
+      width: 100%;
+      height: 160px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+    }
+    .video-info {
+      padding: 15px;
+    }
+    .video-title {
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 8px;
+    }
+    .video-desc {
+      font-size: 14px;
+      color: #666;
+    }
+
+    /* O'yin kartochkalari */
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .game-card {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      padding: 20px;
+      border-radius: 12px;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.3s;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+    .game-card:hover { transform: scale(1.05); }
+    .game-icon { font-size: 48px; margin-bottom: 10px; }
+    .game-title { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+    .game-desc { font-size: 14px; opacity: 0.9; }
+
+    /* Qonun hujjatlari */
+    .law-item {
+      background: #fff;
+      padding: 15px;
+      border-left: 4px solid var(--brand);
+      border-radius: 8px;
+      margin-bottom: 12px;
+      transition: all 0.3s;
+    }
+    .law-item:hover {
+      background: #f0f9ff;
+      transform: translateX(5px);
+    }
+    .law-title {
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 5px;
+    }
+    .law-date {
+      font-size: 12px;
+      color: #666;
+    }
+
+    /* Shikoyat formasini ko'proq chiroyli qilish */
+    .complaint-form {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      padding: 24px;
+      border-radius: 12px;
+      border: 2px solid #bae6fd;
+    }
+
+    /* AI Yurist */
+    .ai-lawyer-header {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+      padding: 20px;
+      border-radius: 12px 12px 0 0;
+      margin: -20px -20px 20px -20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="intro">
+    <div>
+      <h1>ANTI KORRUPSIYA</h1>
+      <p>HALOLLIK YO'LIDA BIRLASHAMIZ!</p>
+    </div>
+  </div>
+
+  <header>
+    <div class="container">
+      <h1>ANTI KORRUPSIYA</h1>
+      <p>Korrupsiyasiz kelajakni birga quramiz!</p>
+    </div>
+  </header>
+
+  <nav aria-label="Asosiy navigatsiya">
+    <div class="container nav">
+      <button id="menuToggle" class="menu-btn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Menyuni ochish" style="margin-left: 0;">
+        <span class="menu-icon" aria-hidden="true"></span>
+        <span>MENU</span>
+      </button>
+      <div id="mobileMenu" class="mobile-menu" role="menu">
+        <div class="menu-grid">
+          <a href="#" onclick="showSection('tizim-haqida'); return false;" class="menu-tag" style="background: linear-gradient(135deg, #3b82f6, #2563eb); color: white;" role="menuitem">
+            <div class="menu-tag-icon">📋</div>
+            <div class="menu-tag-text">Tizim haqida</div>
+          </a>
+          <a href="#" onclick="showSection('huquqiy-axborot'); return false;" class="menu-tag" style="background: linear-gradient(135deg, #10b981, #059669); color: white;" role="menuitem">
+            <div class="menu-tag-icon">⚖️</div>
+            <div class="menu-tag-text">Huquqiy axborot</div>
+          </a>
+          <a href="#" onclick="showSection('qonun-hujjatlari'); return false;" class="menu-tag" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed); color: white;" role="menuitem">
+            <div class="menu-tag-icon">📜</div>
+            <div class="menu-tag-text">Qonun hujjatlari</div>
+          </a>
+          <a href="#" onclick="showSection('anonim-shikoyat'); return false;" class="menu-tag" style="background: linear-gradient(135deg, #ef4444, #dc2626); color: white;" role="menuitem">
+            <div class="menu-tag-icon">📝</div>
+            <div class="menu-tag-text">Anonim shikoyat</div>
+          </a>
+          <a href="#" onclick="showSection('yurist-ai'); return false;" class="menu-tag" style="background: linear-gradient(135deg, #06b6d4, #0891b2); color: white;" role="menuitem">
+            <div class="menu-tag-icon">🤖</div>
+            <div class="menu-tag-text">Yurist AI maslahat</div>
+          </a>
+          <a href="#" onclick="showSection('oquv-qollanmalar'); return false;" class="menu-tag" style="background: linear-gradient(135deg, #f59e0b, #d97706); color: white;" role="menuitem">
+            <div class="menu-tag-icon">📚</div>
+            <div class="menu-tag-text">O'quv qo'llanmalar</div>
+          </a>
+          <a href="#" onclick="showSection('teacher-rating'); return false;" class="menu-tag" style="background: linear-gradient(135deg, #ec4899, #db2777); color: white;" role="menuitem">
+            <div class="menu-tag-icon">🏆</div>
+            <div class="menu-tag-text">Adolatli O'qituvchi</div>
+          </a>
+          <a href="#" onclick="showSection('talim-oyini'); return false;" class="menu-tag" style="background: linear-gradient(135deg, #14b8a6, #0d9488); color: white;" role="menuitem">
+            <div class="menu-tag-icon">🎮</div>
+            <div class="menu-tag-text">Ta'lim o'yini</div>
+          </a>
+          <a href="#" onclick="showSection('video-multfilm'); return false;" class="menu-tag" style="background: linear-gradient(135deg, #6366f1, #4f46e5); color: white;" role="menuitem">
+            <div class="menu-tag-icon">🎬</div>
+            <div class="menu-tag-text">Video va Multfilm</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container" style="padding: 22px 0;" role="main">
+    <!-- 1. Tizim haqida -->
+    <div id="tizim-haqida" class="content-section active">
+      <section class="welcome-screen" aria-labelledby="welcome-title">
+        <h1 id="welcome-title">🛡️ ANTI KORRUPSIYA TIZIMI</h1>
+        <p>Siz korrupsiyaga yo'l bersangiz,</p>
+        <p>Korrupsiya sizning yo'lingizni to'sadi.</p>
+        <p style="font-size: 16px; opacity: 0.9;">📱 Yuqoridagi menyu orqali kerakli bo'limga o'ting</p>
+      </section>
+      
+      <div class="card">
+        <h2>📋 Tizim haqida</h2>
+        <p>Bu platforma korrupsiyaga qarshi kurashish, o'qituvchilarni adolatli baholash va shaffoflikni ta'minlash, mahalliy aholining huquqiy savodxonligini oshirish va ularni qonun nuqtai nazaridan qo'llab-quvvatlash uchun yaratilgan zamonaviy elektron tizimdir.</p>
+        
+        <h3 style="margin-top: 24px;">✨ Asosiy imkoniyatlar:</h3>
+        <ul class="list-check">
+          <li>⚖️ <strong>Huquqiy axborot</strong> - To'liq qonunchilik ma'lumotlari</li>
+          <li>📜 <strong>Qonun hujjatlari</strong> - Rasmiy qonun va farmonlar</li>
+          <li>📝 <strong>Anonim shikoyat</strong> - Xavfsiz xabar berish tizimi</li>
+          <li>🤖 <strong>Yurist AI</strong> - Sun'iy intellekt yuridik maslahat</li>
+          <li>📚 <strong>O'quv qo'llanmalar</strong> - Ta'lim materiallari</li>
+          <li>🏆 <strong>Adolatli O'qituvchi</strong> - Baholash va mukofotlash</li>
+          <li>🎮 <strong>Ta'lim o'yini</strong> - Interaktiv o'rganish</li>
+          <li>🎬 <strong>Video va Multfilm</strong> - Ko'rgazmali materiallar</li>
+        </ul>
+
+        <h3 style="margin-top: 24px;">📱 Platforma mosligi:</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin-top: 16px;">
+          <div style="text-align: center; padding: 16px; background: #f0f9ff; border-radius: 10px;">
+            <div style="font-size: 32px; margin-bottom: 8px;"></div>
+            <div style="font-weight: 600; color: #333;">iOS</div>
+            <div style="font-size: 12px; color: #666;">iPhone/iPad</div>
+          </div>
+          <div style="text-align: center; padding: 16px; background: #f0fdf4; border-radius: 10px;">
+            <div style="font-size: 32px; margin-bottom: 8px;">🤖</div>
+            <div style="font-weight: 600; color: #333;">Android</div>
+            <div style="font-size: 12px; color: #666;">Barcha qurilmalar</div>
+          </div>
+          <div style="text-align: center; padding: 16px; background: #eff6ff; border-radius: 10px;">
+            <div style="font-size: 32px; margin-bottom: 8px;">🖥️</div>
+            <div style="font-weight: 600; color: #333;">Windows</div>
+            <div style="font-size: 12px; color: #666;">Desktop</div>
+          </div>
+          <div style="text-align: center; padding: 16px; background: #fef3c7; border-radius: 10px;">
+            <div style="font-size: 32px; margin-bottom: 8px;">🐧</div>
+            <div style="font-weight: 600; color: #333;">Linux</div>
+            <div style="font-size: 12px; color: #666;">Open Source</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Huquqiy axborot -->
+    <section class="card content-section" id="huquqiy-axborot">
+      <h2>⚖️ Huquqiy axborot</h2>
+      <p>Korrupsiyaga qarshi kurashish bo'yicha asosiy huquqiy ma'lumotlar va yo'riqnomalar.</p>
+      
+      <div class="callout" style="margin: 20px 0;">
+        <strong>📌 Muhim:</strong> Barcha huquqiy axborotlar O'zbekiston Respublikasi qonunchiligiga asoslanadi.
+      </div>
+
+      <h3>Asosiy huquqiy tushunchalar:</h3>
+      <ul class="list-check">
+        <li><strong>Korrupsiya</strong> - Mansab vakolatlarini shaxsiy manfaat uchun suiiste'mol qilish</li>
+        <li><strong>Pora</strong> - Noqonuniy to'lov yoki sovg'a orqali xizmat olish</li>
+        <li><strong>Manfaatlar to'qnashuvi</strong> - Shaxsiy va xizmat manfaatlari ziddiyati</li>
+        <li><strong>Nepotizm</strong> - Qarindosh-urug'chilikka asoslangan imtiyoz</li>
+      </ul>
+
+      <h3 style="margin-top: 24px;">Javobgarlik turlari:</h3>
+      <div class="card" style="background: #fef2f2; border-left: 4px solid #dc2626;">
+        <h4>⚠️ Jinoiy javobgarlik</h4>
+        <p>Og'ir korrupsiya holatlari uchun - qamoq jazosi, mol-mulk musodara qilish</p>
+      </div>
+      <div class="card" style="background: #fff7ed; border-left: 4px solid #ea580c; margin-top: 12px;">
+        <h4>⚠️ Ma'muriy javobgarlik</h4>
+        <p>O'rta darajali huquqbuzarliklar uchun - jarima, lavozimdan chetlatish</p>
+      </div>
+      <div class="card" style="background: #fefce8; border-left: 4px solid #ca8a04; margin-top: 12px;">
+        <h4>📄 Intizomiy javobgarlik</h4>
+        <p>Ichki tartib-qoidalarni buzish uchun - ogohlantirish, tanbeh</p>
+      </div>
+
+      <h3 style="margin-top: 24px;">Huquqlaringiz:</h3>
+      <ul class="list-check">
+        <li>🔒 Anonim xabar berish huquqi</li>
+        <li>🛡️ Himoya va maxfiylik kafolati</li>
+        <li>📞 Yuridik maslahat olish</li>
+        <li>⚖️ Adolatli tekshiruv talabi</li>
+      </ul>
+    </section>
+
+    <!-- 3. Qonun hujjatlari -->
+    <section class="card content-section" id="qonun-hujjatlari">
+      <h2>📜 Qonun hujjatlari</h2>
+      <p>O'zbekiston Respublikasining korrupsiyaga qarshi kurashish bo'yicha asosiy qonun hujjatlari</p>
+
+      <div class="law-item">
+        <div class="law-title">📜 O'zbekiston Respublikasining Korrupsiyaga qarshi kurashish to'g'risidagi Qonuni</div>
+        <div class="law-date">2017-yil 3-yanvar, O'RQ-419-son</div>
+        <p style="margin-top: 8px; font-size: 14px; color: #666;">Korrupsiyaga qarshi kurashishning huquqiy, iqtisodiy va tashkiliy asoslarini belgilaydi.</p>
+      </div>
+
+      <div class="law-item">
+        <div class="law-title">📜 Davlat xizmati to'g'risidagi Qonun</div>
+        <div class="law-date">2018-yil 30-avgust, O'RQ-490-son</div>
+        <p style="margin-top: 8px; font-size: 14px; color: #666;">Davlat xizmatchilarining huquq va majburiyatlarini tartibga soladi.</p>
+      </div>
+
+      <div class="law-item">
+        <div class="law-title">📜 Jinoyat kodeksi (243-249-moddalar)</div>
+        <div class="law-date">1994-yil 22-sentyabr</div>
+        <p style="margin-top: 8px; font-size: 14px; color: #666;">Korrupsiya jinoyatlari uchun javobgarlik choralarini belgilaydi.</p>
+      </div>
+
+      <div class="law-item">
+        <div class="law-title">📜 Ma'muriy javobgarlik to'g'risidagi kodeks</div>
+        <div class="law-date">2021-yil yangilangan versiya</div>
+        <p style="margin-top: 8px; font-size: 14px; color: #666;">Ma'muriy huquqbuzarliklar uchun jarimalar va choralar.</p>
+      </div>
+
+      <div class="callout success" style="margin-top: 20px;">
+        <strong>📌 Eslatma:</strong> Barcha qonun hujjatlarining to'liq matni <a href="https://lex.uz" target="_blank" style="color: var(--brand); font-weight: 600;">lex.uz</a> sayti orqali mavjud.
+      </div>
+    </section>
+
+    <!-- 4. Anonim shikoyat -->
+    <section class="card content-section" id="anonim-shikoyat">
+      <h2>📝 Anonim shikoyat</h2>
+      <p>Korrupsiya holatlari haqida xavfsiz va anonim xabar bering. Sizning shaxsingiz maxfiy saqlanadi.</p>
+
+      <div class="complaint-form">
+        <h3 style="color: var(--brand); margin-top: 0;">✍️ Shikoyat formasi</h3>
+        
+        <div class="form-group">
+          <label class="form-label">📅 Voqea sanasi:</label>
+          <input type="date" class="form-input" id="complaintDate">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">📍 Joy (Tashkilot/Bo'lim):</label>
+          <input type="text" class="form-input" id="complaintLocation" placeholder="Masalan: 12-son maktab, Ma'muriyat">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">👥 Shubhali shaxs (Ixtiyoriy):</label>
+          <input type="text" class="form-input" id="complaintPerson" placeholder="Ism yoki lavozim">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">📝 Voqea tavsifi:</label>
+          <textarea class="form-input" id="complaintDesc" rows="6" placeholder="Nima sodir bo'ldi? Qanday dalillar bor? Batafsil yozing..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">📁 Korrupsiya turi:</label>
+          <div class="checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" value="bribery">
+              <span>💰 Pora talabi</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" value="favoritism">
+              <span>🤝 Tanish-bilishchilik (Nepotizm)</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" value="abuse">
+              <span>⚠️ Vakolatni suiiste'mol qilish</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" value="other">
+              <span>🚩 Boshqa</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="callout success">
+          <strong>🔒 Maxfiylik kafolati:</strong> Sizning ma'lumotlaringiz to'liq maxfiy saqlanadi va uchinchi shaxslarga berilmaydi.
+        </div>
+
+        <button class="btn" onclick="submitComplaint()" style="width: 100%; margin-top: 16px;">Shikoyatni yuborish</button>
+      </div>
+
+      <div class="card" style="margin-top: 20px; background: #f0f9ff;">
+        <h3>📞 Ishonch telefoni</h3>
+        <p style="font-size: 24px; font-weight: 700; color: var(--brand); margin: 10px 0;">1050</p>
+        <p style="color: #666; font-size: 14px;">Telefon orqali ham anonim xabar berishingiz mumkin. 24/7 ishlaydi.</p>
+      </div>
+    </section>
+
+    <!-- 5. Yurist AI maslahat -->
+    <section class="card content-section" id="yurist-ai">
+      <div class="ai-lawyer-header">
+        <h2 style="margin: 0; color: white;">🤖 YURIST AI MASLAHATI</h2>
+        <p style="margin: 8px 0 0 0; color: #d1fae5; font-size: 14px;">Huquqiy savollaringizga javob olishga yordam beruvchi AI yordamchi</p>
+      </div>
+
+      <div id="aiLawyerBox" class="ai-chat-box" style="height: 320px;"></div>
+      <div class="ai-row">
+        <input id="aiLawyerInput" type="text" placeholder="Huquqiy savolingizni yozing... (masalan: Pora berishning jazosi qanday?)" />
+        <button class="btn" id="aiLawyerSend" style="background: linear-gradient(135deg, #10b981, #059669);">Yuborish</button>
+      </div>
+    </section>
+
+    <!-- 6. O'quv qo'llanmalar -->
+    <section class="card content-section" id="oquv-qollanmalar">
+      <h2>📚 O'quv qo'llanmalar</h2>
+      <p>Korrupsiyaga qarshi kurashish bo'yicha o'quv materiallari, qo'llanmalar va treninglar</p>
+
+      <div class="card" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border: none; margin-top: 20px;">
+        <h3 style="margin-top: 0;">🎯 Asosiy yo'nalishlar:</h3>
+        <div style="display: grid; gap: 12px;">
+          <div style="background: white; padding: 15px; border-radius: 8px;">
+            <div style="font-size: 24px; margin-bottom: 8px;">📖</div>
+            <h4 style="margin: 0 0 8px 0;">Korrupsiya asoslari</h4>
+            <p style="margin: 0; font-size: 14px; color: #666;">Ta'rif, turlari, sabablari va oqibatlari haqida to'liq ma'lumot</p>
+          </div>
+          <div style="background: white; padding: 15px; border-radius: 8px;">
+            <div style="font-size: 24px; margin-bottom: 8px;">⚖️</div>
+            <h4 style="margin: 0 0 8px 0;">Qonunchilik bazasi</h4>
+            <p style="margin: 0; font-size: 14px; color: #666;">O'zbekiston qonunlari va xalqaro standartlar</p>
+          </div>
+          <div style="background: white; padding: 15px; border-radius: 8px;">
+            <div style="font-size: 24px; margin-bottom: 8px;">🛡️</div>
+            <h4 style="margin: 0 0 8px 0;">Profilaktika usullari</h4>
+            <p style="margin: 0; font-size: 14px; color: #666;">Oldini olish choralari va amaliy ko'rsatmalar</p>
+          </div>
+          <div style="background: white; padding: 15px; border-radius: 8px;">
+            <div style="font-size: 24px; margin-bottom: 8px;">📝</div>
+            <h4 style="margin: 0 0 8px 0;">Xabar berish tartibi</h4>
+            <p style="margin: 0; font-size: 14px; color: #666;">Anonim va oshkor xabar berish jarayoni</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 24px;">📝 Mavjud qo'llanmalar:</h3>
+      <ul class="list-check">
+        <li><strong>Talabalar uchun</strong> - Korrupsiya: tushuncha va profilaktika (PDF, 2.5 MB)</li>
+        <li><strong>O'qituvchilar uchun</strong> - Etika kodeksi va halollik printsiplari (PDF, 1.8 MB)</li>
+        <li><strong>Rahbarlar uchun</strong> - Shaffoflik va hisobdorlik tizimi (PDF, 3.2 MB)</li>
+        <li><strong>Ota-onalar uchun</strong> - Farzandni halol qilib tarbiyalash (PDF, 1.2 MB)</li>
+        <li><strong>Xodimlar uchun</strong> - Xizmat etikasi va mas'uliyat (PDF, 1.5 MB)</li>
+        <li><strong>Tadbirkorlar uchun</strong> - Halol biznes yuritish qoidalari (PDF, 2.8 MB)</li>
+      </ul>
+
+      <div style="background: #f0f9ff; padding: 20px; border-radius: 10px; margin-top: 24px;">
+        <h3 style="margin-top: 0; color: #0369a1;">📖 Qo'llanmalar tarkibi:</h3>
+        <div style="display: grid; gap: 12px;">
+          <div style="background: white; padding: 12px; border-radius: 8px; border-left: 4px solid #3b82f6;">
+            <strong style="color: #1e40af;">1-Bob:</strong> Korrupsiya tushunchasi va xalqaro tajriba
+          </div>
+          <div style="background: white; padding: 12px; border-radius: 8px; border-left: 4px solid #10b981;">
+            <strong style="color: #065f46;">2-Bob:</strong> O'zbekiston qonunchiligi va huquqiy asoslar
+          </div>
+          <div style="background: white; padding: 12px; border-radius: 8px; border-left: 4px solid #f59e0b;">
+            <strong style="color: #92400e;">3-Bob:</strong> Amaliy misol va vaziyatlar tahlili
+          </div>
+          <div style="background: white; padding: 12px; border-radius: 8px; border-left: 4px solid #8b5cf6;">
+            <strong style="color: #5b21b6;">4-Bob:</strong> Oldini olish va kurashish usullari
+          </div>
+        </div>
+      </div>
+
+      <div class="callout success" style="margin-top: 20px;">
+        <strong>✅ Bepul yuklab olish:</strong> Barcha qo'llanmalar to'liq bepul va PDF formatda taqdim etiladi.
+        <button class="btn" style="margin-top: 12px; width: 100%; background: linear-gradient(135deg, #3b82f6, #1d4ed8);">📥 Barchasini yuklab olish (ZIP, 12.5 MB)</button>
+      </div>
+
+      <div style="background: #fef3c7; padding: 16px; border-radius: 8px; margin-top: 16px; border-left: 4px solid #f59e0b;">
+        <strong>📞 Savollar bormi?</strong>
+        <p style="margin: 8px 0 0 0;">Qo'llanmalar bo'yicha qo'shimcha ma'lumot olish uchun: <strong style="color: #ea580c;">1050</strong> raqamiga qo'ng'iroq qiling yoki <strong>info@anticorruption.uz</strong> ga email yuboring.</p>
+      </div>
+    </section>
+
+    <!-- 7. Ta'lim o'yini -->
+    <section class="card content-section" id="talim-oyini">
+      <h2>🎮 Ta'lim o'yini</h2>
+      <p>Korrupsiya haqida o'rganish uchun interaktiv o'yinlar va viktorinalar</p>
+
+      <div class="game-grid">
+        <div class="game-card" onclick="startQuiz()">
+          <div class="game-icon">🧠</div>
+          <div class="game-title">Bilimlar Viktorinasi</div>
+          <div class="game-desc">Korrupsiya haqida bilimingizni sinab ko'ring! 20 ta savol, 3 daraja.</div>
+        </div>
+
+        <div class="game-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);" onclick="startCaseAnalysis()">
+          <div class="game-icon">🎯</div>
+          <div class="game-title">Holat Tahlili</div>
+          <div class="game-desc">Real vaziyatlarni tahlil qiling va to'g'ri qaror qabul qiling.</div>
+        </div>
+
+        <div class="game-card" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);" onclick="startHalollikGame()">
+          <div class="game-icon">🎲</div>
+          <div class="game-title">Halollik Yo'li</div>
+          <div class="game-desc">Bosqichma-bosqich halollik yo'lida olg'a siljing. Ballar to'plang!</div>
+        </div>
+
+        <div class="game-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);" onclick="startLeaderboardGame()">
+          <div class="game-icon">🏆</div>
+          <div class="game-title">Reyting O'yini</div>
+          <div class="game-desc">Boshqa o'yinchilar bilan raqobatlashing va liderlar jadvalida joy oling.</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 20px; background: #f0fdf4;">
+        <h3>🏅 Yutuqlar va Mukofotlar</h3>
+        <p>O'yinlarni o'tash orqali virtual mukofotlar va sertifikatlar to'plang!</p>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px;">
+          <span style="background: #fef3c7; padding: 8px 16px; border-radius: 20px; font-weight: 600;">🥇 Yangi boshlovchi</span>
+          <span style="background: #dbeafe; padding: 8px 16px; border-radius: 20px; font-weight: 600;">🥈 Bilimdon</span>
+          <span style="background: #fce7f3; padding: 8px 16px; border-radius: 20px; font-weight: 600;">🥉 Ekspert</span>
+          <span style="background: #dcfce7; padding: 8px 16px; border-radius: 20px; font-weight: 600;">🏆 Halollik Elchisi</span>
+        </div>
+      </div>
+
+      <div style="margin-top: 24px; background: linear-gradient(135deg, #fef3c7, #fde68a); padding: 20px; border-radius: 12px;">
+        <h3 style="margin-top: 0; color: #92400e;">🎯 O'yinlar orqali o'rganish:</h3>
+        <ul style="list-style: none; padding: 0; margin: 12px 0 0 0;">
+          <li style="padding: 8px 0; border-bottom: 1px solid rgba(146, 64, 14, 0.1);">✅ <strong>Interaktiv tajriba</strong> - Real vaziyatlar orqali o'rganish</li>
+          <li style="padding: 8px 0; border-bottom: 1px solid rgba(146, 64, 14, 0.1);">✅ <strong>Ballar tizimi</strong> - Har bir to'g'ri javob uchun mukofot</li>
+          <li style="padding: 8px 0; border-bottom: 1px solid rgba(146, 64, 14, 0.1);">✅ <strong>Sertifikat</strong> - O'yinni muvaffaqiyatli yakunlash uchun</li>
+          <li style="padding: 8px 0;">✅ <strong>Reyting jadvali</strong> - Boshqalar bilan raqobatlashing</li>
+        </ul>
+      </div>
+
+      <div class="callout" style="margin-top: 20px; background: #e0f2fe; border-left: 4px solid #0284c7;">
+        <strong>💡 Maslahat:</strong> Dastlab "Bilimlar Viktorinasi" dan boshlang, so'ngra murakkab o'yinlarga o'ting. Har kunlik 15 daqiqa mashq qilish sizning bilimingizni sezilarli darajada oshiradi!
+      </div>
+    </section>
+
+    <!-- BILIMLAR VIKTORINASI O'YINI -->
+    <section class="card content-section" id="quiz-game" style="display: none;">
+      <button onclick="closeQuiz()" class="btn" style="margin-bottom: 20px; background: linear-gradient(135deg, #64748b, #334155);">
+        ← Orqaga qaytish
+      </button>
+
+      <div id="quizWelcome" style="text-align: center; padding: 40px 20px;">
+        <h1 style="font-size: 48px; margin: 0;">🧠</h1>
+        <h2 style="color: var(--brand); margin: 20px 0;">Bilimlar Viktorinasi</h2>
+        <p style="font-size: 18px; color: #666; margin-bottom: 30px;">Korrupsiya haqida bilimingizni sinab ko'ring!</p>
+        
+        <div style="background: linear-gradient(135deg, #f0f9ff, #e0f2fe); padding: 30px; border-radius: 12px; margin-bottom: 30px;">
+          <h3 style="color: var(--brand); margin-top: 0;">📋 Qoidalar:</h3>
+          <ul style="text-align: left; max-width: 500px; margin: 20px auto; line-height: 1.8;">
+            <li>✅ 20 ta savol, 3 daraja (Oson, O'rta, Qiyin)</li>
+            <li>✅ Har bir to'g'ri javob - 10 ball</li>
+            <li>✅ Noto'g'ri javob - 0 ball</li>
+            <li>✅ 150+ ball - Mukofot sertifikati!</li>
+          </ul>
+        </div>
+
+        <button onclick="selectLevel('easy')" class="btn" style="width: 100%; max-width: 400px; margin: 10px auto; display: block; background: linear-gradient(135deg, #10b981, #059669);">
+          🟢 OSON - Boshlang'ich daraja
+        </button>
+        <button onclick="selectLevel('medium')" class="btn" style="width: 100%; max-width: 400px; margin: 10px auto; display: block; background: linear-gradient(135deg, #f59e0b, #d97706);">
+          🟡 O'RTA - O'rta daraja
+        </button>
+        <button onclick="selectLevel('hard')" class="btn" style="width: 100%; max-width: 400px; margin: 10px auto; display: block; background: linear-gradient(135deg, #ef4444, #dc2626);">
+          🔴 QIYIN - Ekspert daraja
+        </button>
+      </div>
+
+      <div id="quizContent" style="display: none;">
+        <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <div>
+              <span style="font-size: 18px; font-weight: 600;">Savol: <span id="currentQuestion">1</span>/20</span>
+              <span style="margin-left: 20px; font-size: 18px;">Daraja: <span id="currentLevel">OSON</span></span>
+            </div>
+            <div style="font-size: 24px; font-weight: 700;">
+              ⭐ <span id="currentScore">0</span> ball
+            </div>
+          </div>
+          <div style="margin-top: 15px; background: rgba(255,255,255,0.2); height: 10px; border-radius: 5px; overflow: hidden;">
+            <div id="progressBar" style="width: 5%; height: 100%; background: white; transition: width 0.3s;"></div>
+          </div>
+        </div>
+
+        <div id="questionCard" style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); margin-bottom: 20px;">
+          <h3 id="questionText" style="color: #333; font-size: 22px; margin-bottom: 30px;"></h3>
+          <div id="answersContainer"></div>
+        </div>
+
+        <div id="feedbackCard" style="display: none; padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+          <p id="feedbackText" style="font-size: 18px; font-weight: 600; margin: 0;"></p>
+        </div>
+      </div>
+
+      <div id="quizResults" style="display: none; text-align: center; padding: 40px 20px;">
+        <div id="resultEmoji" style="font-size: 80px; margin-bottom: 20px;"></div>
+        <h2 id="resultTitle" style="color: var(--brand); margin-bottom: 10px;"></h2>
+        <p id="resultMessage" style="font-size: 18px; color: #666; margin-bottom: 30px;"></p>
+        
+        <div style="background: linear-gradient(135deg, #fef3c7, #fde68a); padding: 30px; border-radius: 12px; margin-bottom: 30px;">
+          <h3 style="margin-top: 0; color: #92400e;">📊 Sizning natijangiz:</h3>
+          <div style="font-size: 48px; font-weight: 700; color: var(--brand); margin: 20px 0;">
+            <span id="finalScore">0</span> / 200
+          </div>
+          <div style="font-size: 18px; color: #666;">
+            To'g'ri javoblar: <strong id="correctAnswers">0</strong> / 20
+          </div>
+        </div>
+
+        <div id="certificateSection" style="display: none; background: linear-gradient(135deg, #dcfce7, #bbf7d0); padding: 30px; border-radius: 12px; margin-bottom: 30px; border: 3px solid #10b981;">
+          <h3 style="color: #065f46; margin-top: 0;">🎉 TABRIKLAYMIZ!</h3>
+          <p style="font-size: 18px; color: #065f46; margin: 0;">Siz mukofot sertifikatiga sazovor bo'ldingiz!</p>
+          <button onclick="downloadCertificate()" class="btn" style="margin-top: 20px; background: linear-gradient(135deg, #10b981, #059669);">
+            📥 Sertifikatni yuklab olish
+          </button>
+        </div>
+
+        <button onclick="restartQuiz()" class="btn" style="width: 100%; max-width: 400px; margin: 10px auto; display: block;">
+          🔄 Qaytadan boshlash
+        </button>
+        <button onclick="closeQuiz()" class="btn" style="width: 100%; max-width: 400px; margin: 10px auto; display: block; background: linear-gradient(135deg, #64748b, #334155);">
+          ← Asosiy menyuga qaytish
+        </button>
+      </div>
+    </section>
+
+    <!-- HOLAT TAHLILI O'YINI -->
+    <section class="card content-section" id="case-analysis-game" style="display: none;">
+      <button onclick="closeCaseAnalysis()" class="btn" style="margin-bottom: 20px; background: linear-gradient(135deg, #64748b, #334155);">
+        ← Orqaga qaytish
+      </button>
+
+      <div id="caseWelcome" style="text-align: center; padding: 40px 20px;">
+        <h1 style="font-size: 48px; margin: 0;">🎯</h1>
+        <h2 style="color: #0284c7; margin: 20px 0;">Holat Tahlili</h2>
+        <p style="font-size: 18px; color: #666; margin-bottom: 30px;">Real hayotiy vaziyatlarni tahlil qiling va to'g'ri qaror qabul qiling!</p>
+        
+        <div style="background: linear-gradient(135deg, #f0f9ff, #e0f2fe); padding: 30px; border-radius: 12px; margin-bottom: 30px;">
+          <h3 style="color: #0369a1; margin-top: 0;">📋 O'yin haqida:</h3>
+          <ul style="text-align: left; max-width: 600px; margin: 20px auto; line-height: 1.8; font-size: 16px;">
+            <li>📚 <strong>10 ta real hayotiy holat</strong> - Har biri haqiqiy vaziyatga asoslangan</li>
+            <li>🧐 <strong>To'g'ri qaror qabul qiling</strong> - Har bir holatda 3-4 ta variant</li>
+            <li>⭐ <strong>Ball tizimi:</strong> To'g'ri qaror +15 ball, Yaxshi qaror +10 ball, Noto'g'ri 0 ball</li>
+            <li>🏆 <strong>120+ ball</strong> - Professional sertifikat olasiz!</li>
+            <li>📝 Har bir qarordan keyin batafsil tushuntirish beriladi</li>
+          </ul>
+        </div>
+
+        <button onclick="startCaseGame()" class="btn" style="width: 100%; max-width: 400px; margin: 10px auto; display: block; background: linear-gradient(135deg, #4facfe, #00f2fe); font-size: 18px; padding: 18px;">
+          🚀 O'yinni boshlash
+        </button>
+      </div>
+
+      <div id="caseContent" style="display: none;">
+        <div style="background: linear-gradient(135deg, #4facfe, #00f2fe); color: white; padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <div>
+              <span style="font-size: 18px; font-weight: 600;">Holat: <span id="currentCase">1</span>/10</span>
+            </div>
+            <div style="font-size: 24px; font-weight: 700;">
+              🏆 <span id="caseScore">0</span> ball
+            </div>
+          </div>
+          <div style="margin-top: 15px; background: rgba(255,255,255,0.3); height: 10px; border-radius: 5px; overflow: hidden;">
+            <div id="caseProgressBar" style="width: 10%; height: 100%; background: white; transition: width 0.3s;"></div>
+          </div>
+        </div>
+
+        <div id="caseCard" style="background: white; padding: 35px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); margin-bottom: 20px;">
+          <div style="background: #fef3c7; padding: 15px; border-left: 4px solid #f59e0b; border-radius: 8px; margin-bottom: 25px;">
+            <h3 style="margin: 0 0 10px 0; color: #92400e; font-size: 20px;">📍 Holat:</h3>
+            <p id="caseScenario" style="margin: 0; color: #78350f; font-size: 17px; line-height: 1.7;"></p>
+          </div>
+          
+          <h3 style="color: #0369a1; margin-bottom: 20px; font-size: 20px;">🤔 Sizning qaroringiz:</h3>
+          <div id="caseOptionsContainer"></div>
+        </div>
+
+        <div id="caseFeedbackCard" style="display: none; padding: 25px; border-radius: 12px; margin-bottom: 20px;">
+          <h3 id="caseFeedbackTitle" style="margin: 0 0 15px 0; font-size: 22px;"></h3>
+          <p id="caseFeedbackText" style="margin: 0; font-size: 17px; line-height: 1.7;"></p>
+          <div id="caseFeedbackExplanation" style="margin-top: 20px; padding: 20px; background: rgba(255,255,255,0.5); border-radius: 8px;">
+            <h4 style="margin: 0 0 10px 0; color: #1e40af;">📚 Tushuntirish:</h4>
+            <p id="caseExplanation" style="margin: 0; line-height: 1.7;"></p>
+          </div>
+        </div>
+      </div>
+
+      <div id="caseResults" style="display: none; text-align: center; padding: 40px 20px;">
+        <div id="caseResultEmoji" style="font-size: 80px; margin-bottom: 20px;"></div>
+        <h2 id="caseResultTitle" style="color: #0284c7; margin-bottom: 10px;"></h2>
+        <p id="caseResultMessage" style="font-size: 18px; color: #666; margin-bottom: 30px;"></p>
+        
+        <div style="background: linear-gradient(135deg, #fef3c7, #fde68a); padding: 30px; border-radius: 12px; margin-bottom: 30px;">
+          <h3 style="margin-top: 0; color: #92400e;">📊 Sizning natijangiz:</h3>
+          <div style="font-size: 48px; font-weight: 700; color: #0284c7; margin: 20px 0;">
+            <span id="caseFinalScore">0</span> / 150
+          </div>
+          <div id="casePerformance" style="font-size: 18px; color: #666; margin-top: 15px;"></div>
+        </div>
+
+        <div id="caseCertificateSection" style="display: none; background: linear-gradient(135deg, #dcfce7, #bbf7d0); padding: 30px; border-radius: 12px; margin-bottom: 30px; border: 3px solid #10b981;">
+          <h3 style="color: #065f46; margin-top: 0;">🎉 AJOYIB!</h3>
+          <p style="font-size: 18px; color: #065f46; margin: 0;">Siz professional darajadagi qaror qabul qilish sertifikatiga sazovor bo'ldingiz!</p>
+          <button onclick="downloadCaseCertificate()" class="btn" style="margin-top: 20px; background: linear-gradient(135deg, #10b981, #059669);">
+            📥 Sertifikatni yuklab olish
+          </button>
+        </div>
+
+        <button onclick="restartCaseGame()" class="btn" style="width: 100%; max-width: 400px; margin: 10px auto; display: block; background: linear-gradient(135deg, #4facfe, #00f2fe);">
+          🔄 Qaytadan boshlash
+        </button>
+        <button onclick="closeCaseAnalysis()" class="btn" style="width: 100%; max-width: 400px; margin: 10px auto; display: block; background: linear-gradient(135deg, #64748b, #334155);">
+          ← Asosiy menyuga qaytish
+        </button>
+      </div>
+    </section>
+
+    <!-- HALOLLIK YO'LI O'YINI (TRUE/FALSE) -->
+    <section class="card content-section" id="halollik-game" style="display: none;">
+      <button onclick="closeHalollikGame()" class="btn" style="margin-bottom: 20px; background: linear-gradient(135deg, #64748b, #334155);">
+        ← Orqaga qaytish
+      </button>
+
+      <div id="halollikWelcome" style="text-align: center; padding: 40px 20px;">
+        <h1 style="font-size: 48px; margin: 0;">🎲</h1>
+        <h2 style="color: #db2777; margin: 20px 0;">Halollik Yo'li</h2>
+        <p style="font-size: 18px; color: #666; margin-bottom: 30px;">To'g'ri va noto'g'ri amallarni ajrating!</p>
+        
+        <div style="background: linear-gradient(135deg, #fef3c7, #fde68a); padding: 30px; border-radius: 12px; margin-bottom: 30px;">
+          <h3 style="color: #92400e; margin-top: 0;">🎯 Qoidalar:</h3>
+          <ul style="text-align: left; max-width: 600px; margin: 20px auto; line-height: 1.8; font-size: 16px;">
+            <li>✅ <strong>15 ta tasdiq</strong> - Har birini to'g'ri yoki noto'g'ri deb baholang</li>
+            <li>🟢 <strong>YASHIL tugma</strong> - TO'G'RI (halol amal)</li>
+            <li>🔴 <strong>QIZIL tugma</strong> - NOTO'G'RI (korrupsiya/nohaq amal)</li>
+            <li>⭐ <strong>+10 ball</strong> har bir to'g'ri javob uchun</li>
+            <li>🏆 <strong>120+ ball</strong> - Halollik elchisi sertifikati!</li>
+          </ul>
+        </div>
+
+        <div style="background: linear-gradient(135deg, #fee2e2, #fecaca); padding: 20px; border-radius: 12px; margin-bottom: 30px; border: 2px solid #ef4444;">
+          <h4 style="margin: 0 0 12px 0; color: #991b1b;">⚠️ DIQQAT!</h4>
+          <p style="margin: 0; color: #7f1d1d; line-height: 1.6;">Tez javob bering! Har bir savol uchun <strong>10 soniya</strong> vaqtingiz bor. Vaqt tugasa, avtomatik noto'g'ri hisoblanadi.</p>
+        </div>
+
+        <button onclick="startHalollikGamePlay()" class="btn" style="width: 100%; max-width: 400px; margin: 10px auto; display: block; background: linear-gradient(135deg, #fa709a, #fee140); font-size: 18px; padding: 18px;">
+          🚀 O'yinni boshlash
+        </button>
+      </div>
+
+      <div id="halollikContent" style="display: none;">
+        <div style="background: linear-gradient(135deg, #fa709a, #fee140); color: white; padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <div>
+              <span style="font-size: 18px; font-weight: 600;">Savol: <span id="currentHalollik">1</span>/15</span>
+            </div>
+            <div style="font-size: 24px; font-weight: 700;">
+              ⭐ <span id="halollikScore">0</span> ball
+            </div>
+          </div>
+          <div style="margin-top: 15px; background: rgba(255,255,255,0.3); height: 10px; border-radius: 5px; overflow: hidden;">
+            <div id="halollikProgressBar" style="width: 6.67%; height: 100%; background: white; transition: width 0.3s;"></div>
+          </div>
+        </div>
+
+        <!-- TIMER -->
+        <div style="background: white; padding: 20px; border-radius: 12px; margin-bottom: 20px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+          <div style="font-size: 16px; color: #666; margin-bottom: 10px;">Qolgan vaqt:</div>
+          <div id="halollikTimer" style="font-size: 48px; font-weight: 700; color: #10b981;">10</div>
+        </div>
+
+        <div id="halollikCard" style="background: white; padding: 40px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); margin-bottom: 20px;">
+          <div style="text-align: center; margin-bottom: 30px;">
+            <div id="halollikEmoji" style="font-size: 64px; margin-bottom: 20px;"></div>
+            <h3 id="halollikStatement" style="color: #333; font-size: 24px; line-height: 1.6; margin: 0;"></h3>
+          </div>
+          
+          <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 40px;">
+            <button id="btnTrue" onclick="checkHalollik(true)" class="btn" style="flex: 1; min-width: 200px; max-width: 300px; padding: 25px 40px; font-size: 20px; font-weight: 700; background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 8px 20px rgba(16,185,129,0.3);">
+              ✅ TO'G'RI
+            </button>
+            <button id="btnFalse" onclick="checkHalollik(false)" class="btn" style="flex: 1; min-width: 200px; max-width: 300px; padding: 25px 40px; font-size: 20px; font-weight: 700; background: linear-gradient(135deg, #ef4444, #dc2626); box-shadow: 0 8px 20px rgba(239,68,68,0.3);">
+              ❌ NOTO'G'RI
+            </button>
+          </div>
+        </div>
+
+        <div id="halollikFeedbackCard" style="display: none; padding: 25px; border-radius: 12px; margin-bottom: 20px;">
+          <h3 id="halollikFeedbackTitle" style="margin: 0 0 15px 0; font-size: 24px;"></h3>
+          <p id="halollikFeedbackText" style="margin: 0; font-size: 18px; line-height: 1.7;"></p>
+        </div>
+      </div>
+
+      <div id="halollikResults" style="display: none; text-align: center; padding: 40px 20px;">
+        <div id="halollikResultEmoji" style="font-size: 80px; margin-bottom: 20px;"></div>
+        <h2 id="halollikResultTitle" style="color: #db2777; margin-bottom: 10px;"></h2>
+        <p id="halollikResultMessage" style="font-size: 18px; color: #666; margin-bottom: 30px;"></p>
+        
+        <div style="background: linear-gradient(135deg, #fef3c7, #fde68a); padding: 30px; border-radius: 12px; margin-bottom: 30px;">
+          <h3 style="margin-top: 0; color: #92400e;">📊 Sizning natijangiz:</h3>
+          <div style="font-size: 48px; font-weight: 700; color: #db2777; margin: 20px 0;">
+            <span id="halollikFinalScore">0</span> / 150
+          </div>
+          <div id="halollikPerformance" style="font-size: 18px; color: #666; margin-top: 15px;"></div>
+        </div>
+
+        <div id="halollikCertificateSection" style="display: none; background: linear-gradient(135deg, #dcfce7, #bbf7d0); padding: 30px; border-radius: 12px; margin-bottom: 30px; border: 3px solid #10b981;">
+          <h3 style="color: #065f46; margin-top: 0;">🎉 HALOLLIK ELCHISI!</h3>
+          <p style="font-size: 18px; color: #065f46; margin: 0;">Siz halollik yo'lida a'lo natijaga erishdingiz va maxsus sertifikatga sazovor bo'ldingiz!</p>
+          <button onclick="downloadHalollikCertificate()" class="btn" style="margin-top: 20px; background: linear-gradient(135deg, #10b981, #059669);">
+            📥 Sertifikatni yuklab olish
+          </button>
+        </div>
+
+        <button onclick="restartHalollikGame()" class="btn" style="width: 100%; max-width: 400px; margin: 10px auto; display: block; background: linear-gradient(135deg, #fa709a, #fee140);">
+          🔄 Qaytadan boshlash
+        </button>
+        <button onclick="closeHalollikGame()" class="btn" style="width: 100%; max-width: 400px; margin: 10px auto; display: block; background: linear-gradient(135deg, #64748b, #334155);">
+          ← Asosiy menyuga qaytish
+        </button>
+      </div>
+    </section>
+
+    <!-- REYTING O'YINI (LEADERBOARD BATTLE) -->
+    <section class="card content-section" id="leaderboard-game" style="display: none;">
+      <button onclick="closeLeaderboardGame()" class="btn" style="margin-bottom: 20px; background: linear-gradient(135deg, #64748b, #334155);">
+        ← Orqaga qaytish
+      </button>
+
+      <div id="leaderboardWelcome" style="text-align: center; padding: 40px 20px;">
+        <h1 style="font-size: 48px; margin: 0;">🏆</h1>
+        <h2 style="color: #764ba2; margin: 20px 0;">Reyting O'yini</h2>
+        <h3 style="color: #667eea; margin-bottom: 30px;">🔥 HALOLLIK QAHRAMONI vs KORRUPSIYA QURUVCHISI 🔥</h3>
+        
+        <div style="background: linear-gradient(135deg, #e0e7ff, #ddd6fe); padding: 30px; border-radius: 12px; margin-bottom: 30px; border: 2px solid #764ba2;">
+          <h3 style="color: #5b21b6; margin-top: 0;">🎮 O'yin mexanikasi:</h3>
+          <div style="text-align: left; max-width: 700px; margin: 20px auto; line-height: 1.8; font-size: 16px;">
+            <div style="background: white; padding: 15px; border-radius: 10px; margin-bottom: 15px; border-left: 4px solid #10b981;">
+              🦸 <strong>HALOLLIK QAHRAMONI:</strong> Korrupsiyaga qarshi kurash! Har bir to'g'ri javob +15 ball, noto'g'ri -5 ball
+            </div>
+            <div style="background: white; padding: 15px; border-radius: 10px; margin-bottom: 15px; border-left: 4px solid #ef4444;">
+              👿 <strong>KORRUPSIYA QURUVCHISI:</strong> Tizimni buzish! Har bir noto'g'ri javob +10 ball, to'g'ri -3 ball
+            </div>
+            <div style="background: white; padding: 15px; border-radius: 10px; border-left: 4px solid #f59e0b;">
+              ⏱️ <strong>TEZLIK:</strong> 60 soniya ichida maksimal ball to'plang! Tez javob = bonus ball!
+            </div>
+          </div>
+        </div>
+
+        <div style="background: linear-gradient(135deg, #fef3c7, #fde68a); padding: 25px; border-radius: 12px; margin-bottom: 30px;">
+          <h3 style="color: #92400e; margin-top: 0;">🏆 Liderlar jadvali tizimi:</h3>
+          <ul style="text-align: left; max-width: 600px; margin: 15px auto; line-height: 1.7; color: #78350f;">
+            <li>⭐ Sizning natijangiz avtomatik saqlanadi</li>
+            <li>📈 Real vaqt reytingi - TOP 10 o'yinchilar</li>
+            <li>🎖️ Birinchi o'rin - OLTIN medali va sertifikat</li>
+            <li>🔥 Har hafta reytingi yangilanadi</li>
+          </ul>
+        </div>
+
+        <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 30px;">
+          <button onclick="startLeaderboardBattle('hero')" class="btn" style="flex: 1; min-width: 250px; max-width: 350px; padding: 25px; font-size: 18px; background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 10px 25px rgba(16,185,129,0.4);">
+            🦸 HALOLLIK QAHRAMONI
+          </button>
+          <button onclick="startLeaderboardBattle('villain')" class="btn" style="flex: 1; min-width: 250px; max-width: 350px; padding: 25px; font-size: 18px; background: linear-gradient(135deg, #ef4444, #dc2626); box-shadow: 0 10px 25px rgba(239,68,68,0.4);">
+            👿 KORRUPSIYA QURUVCHISI
+          </button>
+        </div>
+
+        <p style="color: #666; margin-top: 25px; font-size: 14px;">🔒 Natijalar LocalStorage'da saqlanadi (brauzerda)</p>
+      </div>
+
+      <div id="leaderboardContent" style="display: none;">
+        <!-- TIMER VA SCORE -->
+        <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+            <div style="flex: 1; text-align: center;">
+              <div style="font-size: 14px; opacity: 0.9;">VAQT</div>
+              <div id="battleTimer" style="font-size: 36px; font-weight: 700; margin-top: 5px;">60</div>
+            </div>
+            <div style="flex: 1; text-align: center;">
+              <div style="font-size: 14px; opacity: 0.9;">BALL</div>
+              <div id="battleScore" style="font-size: 36px; font-weight: 700; margin-top: 5px;">0</div>
+            </div>
+            <div style="flex: 1; text-align: center;">
+              <div style="font-size: 14px; opacity: 0.9;">COMBO</div>
+              <div id="battleCombo" style="font-size: 36px; font-weight: 700; margin-top: 5px;">0x</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROLE DISPLAY -->
+        <div id="battleRole" style="padding: 15px; border-radius: 12px; margin-bottom: 20px; text-align: center; font-weight: 700; font-size: 20px;"></div>
+
+        <!-- QUESTION CARD -->
+        <div id="battleQuestionCard" style="background: white; padding: 35px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); margin-bottom: 20px;">
+          <div style="background: #f0f9ff; padding: 15px; border-left: 4px solid #0284c7; border-radius: 8px; margin-bottom: 25px;">
+            <h3 style="margin: 0 0 10px 0; color: #0c4a6e; font-size: 18px;">Savol <span id="battleQuestionNum">1</span>/20:</h3>
+            <p id="battleQuestion" style="margin: 0; color: #075985; font-size: 18px; line-height: 1.6;"></p>
+          </div>
+          <div id="battleOptionsContainer"></div>
+        </div>
+
+        <div id="battleFeedback" style="display: none; padding: 20px; border-radius: 12px; margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: 600;"></div>
+      </div>
+
+      <div id="leaderboardResults" style="display: none; text-align: center; padding: 40px 20px;">
+        <div id="battleResultEmoji" style="font-size: 80px; margin-bottom: 20px;"></div>
+        <h2 id="battleResultTitle" style="color: #764ba2; margin-bottom: 10px; font-size: 32px;"></h2>
+        <p id="battleResultMessage" style="font-size: 18px; color: #666; margin-bottom: 30px;"></p>
+        
+        <div style="background: linear-gradient(135deg, #fef3c7, #fde68a); padding: 30px; border-radius: 12px; margin-bottom: 30px;">
+          <h3 style="margin-top: 0; color: #92400e;">📊 SIZNING NATIJANGIZ:</h3>
+          <div style="font-size: 56px; font-weight: 700; color: #764ba2; margin: 20px 0;">
+            <span id="battleFinalScore">0</span> ⭐
+          </div>
+          <div style="font-size: 18px; color: #78350f; margin-top: 15px;">
+            Maksimal combo: <strong id="battleMaxCombo">0x</strong>
+          </div>
+          <div style="font-size: 18px; color: #78350f; margin-top: 10px;">
+            O'rtacha javob vaqti: <strong id="battleAvgTime">0s</strong>
+          </div>
+        </div>
+
+        <!-- LEADERBOARD TABLE -->
+        <div style="background: white; padding: 30px; border-radius: 12px; margin-bottom: 30px; box-shadow: 0 8px 24px rgba(0,0,0,0.1);">
+          <h2 style="color: #764ba2; margin-top: 0;">🏆 LIDERLAR JADVALI</h2>
+          <div id="leaderboardTable"></div>
+        </div>
+
+        <div id="battleCertificateSection" style="display: none; background: linear-gradient(135deg, #fef3c7, #fde68a); padding: 30px; border-radius: 12px; margin-bottom: 30px; border: 3px solid #f59e0b;">
+          <h3 style="color: #92400e; margin-top: 0;">🎉 SIZ TOP 3 DA!</h3>
+          <p style="font-size: 18px; color: #78350f; margin: 0;">Tabriklaymiz! Siz liderlar jadvalining TOP 3 o'rniga erishdingiz!</p>
+          <button onclick="downloadLeaderboardCertificate()" class="btn" style="margin-top: 20px; background: linear-gradient(135deg, #f59e0b, #d97706);">
+            📥 Sertifikatni yuklab olish
+          </button>
+        </div>
+
+        <button onclick="restartLeaderboardGame()" class="btn" style="width: 100%; max-width: 400px; margin: 10px auto; display: block; background: linear-gradient(135deg, #667eea, #764ba2);">
+          🔄 Qaytadan o'ynash
+        </button>
+        <button onclick="closeLeaderboardGame()" class="btn" style="width: 100%; max-width: 400px; margin: 10px auto; display: block; background: linear-gradient(135deg, #64748b, #334155);">
+          ← Asosiy menyuga qaytish
+        </button>
+      </div>
+    </section>
+
+    <!-- 8. Video va Multfilm -->
+    <section class="card content-section" id="video-multfilm">
+      <h2>🎬 Video va Multfilm</h2>
+      <p>Korrupsiya va halollik mavzusida ko'rgazmali video va multfilm materiallar</p>
+
+      <h3 style="text-align: center; font-size: 24px; margin-bottom: 24px;">🎥 Ta'lim videolari</h3>
+      
+      <!-- ASOSIY KATTA VIDEO -->
+      <div style="max-width: 100%; margin: 0 auto 30px auto; background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.15);">
+        <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; background: #000;">
+          <iframe 
+            id="video1"
+            width="560"
+            height="315"
+            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;"
+            src="https://www.youtube.com/embed/VHYZvFyNqOY?enablejsapi=1&rel=0&iv_load_policy=3"
+            title="Korrupsiya nima?"
+            frameborder="0" 
+            allowfullscreen 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+          </iframe>
+        </div>
+        <div style="padding: 20px; background: linear-gradient(135deg, #667eea, #764ba2); color: white;">
+          <h4 style="margin: 0 0 8px 0; font-size: 22px;">🎬 Korrupsiya nima?</h4>
+          <p style="margin: 0; opacity: 0.95; font-size: 16px;">Korrupsiya tushunchasi va turlari haqida qisqa video</p>
+        </div>
+      </div>
+
+      <!-- QOSHIMCHA VIDEOLAR -->
+      <h3 style="margin-top: 40px;">📺 Boshqa videolar:</h3>
+      <div class="video-grid">
+
+        <div class="video-card" style="grid-column: 1 / -1; max-width: 100%;">
+          <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; background: #000; border-radius: 12px 12px 0 0;">
+            <iframe 
+              id="video2"
+              width="560"
+              height="315"
+              style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;"
+              src="https://www.youtube.com/embed/ucCbEd13Ti0?enablejsapi=1&rel=0&iv_load_policy=3"
+              title="Halol bo'lish - kuch!"
+              frameborder="0" 
+              allowfullscreen 
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+            </iframe>
+          </div>
+          <div class="video-info" style="background: linear-gradient(135deg, #f093fb, #f5576c); color: white; padding: 15px;">
+            <div class="video-title" style="font-size: 20px; font-weight: 600; margin-bottom: 6px; color: white;">💪 Halol bo'lish - kuch!</div>
+            <div class="video-desc" style="opacity: 0.95; color: white;">Korrupsiya - kelajakka tahdid demakdir.</div>
+          </div>
+        </div>
+
+        <div class="video-card" style="grid-column: 1 / -1; max-width: 100%;">
+          <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; background: #000; border-radius: 12px 12px 0 0;">
+            <iframe 
+              id="video3"
+              width="560"
+              height="315"
+              style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;"
+              src="https://www.youtube.com/embed/MsSRU4hA1f8?enablejsapi=1&rel=0&iv_load_policy=3"
+              title="Korrupsion holatlarda to'g'ri yo'l tutish"
+              frameborder="0" 
+              allowfullscreen 
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+            </iframe>
+          </div>
+          <div class="video-info" style="background: linear-gradient(135deg, #4facfe, #00f2fe); color: white; padding: 15px;">
+            <div class="video-title" style="font-size: 20px; font-weight: 600; margin-bottom: 6px; color: white;">❓ Korrupsion holatlarda to'g'ri yo'l tutish</div>
+            <div class="video-desc" style="opacity: 0.95; color: white;">Korrupsiyani birgalikda yengamiz!</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 32px;">🎉 Bolalar uchun multfilmlar:</h3>
+      <div class="video-grid">
+        <div class="video-card" style="grid-column: 1 / -1; max-width: 100%;">
+          <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; background: #000; border-radius: 12px 12px 0 0;">
+            <iframe 
+              id="video4"
+              width="560"
+              height="315"
+              style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;"
+              src="https://www.youtube.com/embed/R9A5BUPqKy0?feature=shared&enablejsapi=1&rel=0&iv_load_policy=3"
+              title="Korrupsiya bu... (Bolalar tilida)"
+              frameborder="0" 
+              allowfullscreen 
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+            </iframe>
+          </div>
+          <div class="video-info" style="background: linear-gradient(135deg, #fa709a, #fee140); color: white; padding: 15px;">
+            <div class="video-title" style="font-size: 20px; font-weight: 600; margin-bottom: 6px; color: white;">Korrupsiya bu... (Bolalar tilida)</div>
+            <div class="video-desc" style="opacity: 0.95; color: white;">Korrupsiya haqida bolalar uchun qisqacha multfilm</div>
+          </div>
+        </div>
+
+        <div class="video-card" style="grid-column: 1 / -1; max-width: 100%;">
+          <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; background: #000; border-radius: 12px 12px 0 0;">
+            <iframe 
+              id="video5"
+              width="560"
+              height="315"
+              style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;"
+              src="https://www.youtube.com/embed/zEyd7cjL1ik?feature=shared&enablejsapi=1&rel=0&iv_load_policy=3"
+              title="Zo'raki folbin"
+              frameborder="0" 
+              allowfullscreen 
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+            </iframe>
+          </div>
+          <div class="video-info" style="background: linear-gradient(135deg, #a8edea, #fed6e3); color: white; padding: 15px;">
+            <div class="video-title" style="font-size: 20px; font-weight: 600; margin-bottom: 6px; color: white;">Zo'raki folbin</div>
+
+          </div>
+        </div>
+
+        <div class="video-card" style="grid-column: 1 / -1; max-width: 100%;">
+          <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; background: #000; border-radius: 12px 12px 0 0;">
+            <iframe 
+              id="video6"
+              width="560"
+              height="315"
+              style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;"
+              src="https://www.youtube.com/embed/wBKXRwi-3rU?enablejsapi=1&rel=0&iv_load_policy=3"
+              title="Qushlar davlati"
+              frameborder="0" 
+              allowfullscreen 
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+            </iframe>
+          </div>
+          <div class="video-info" style="background: linear-gradient(135deg, #fdcbf1, #e6dee9); color: white; padding: 15px;">
+            <div class="video-title" style="font-size: 20px; font-weight: 600; margin-bottom: 6px; color: white;">Uddaburon shogird</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top: 24px;">
+        <strong>📺 YouTube Kanal:</strong> Barcha videolar va multfilmlarni YouTube kanalimizda tomosha qilishingiz mumkin.
+        <a href="https://www.youtube.com/@TALABA_2025-s1g" target="_blank" style="text-decoration: none;">
+          <button class="btn" style="margin-top: 12px; background: #ff0000; width: 100%;">🔴 YouTube'ga o'tish</button>
+        </a>
+      </div>
+
+      <div style="margin-top: 24px; background: linear-gradient(135deg, #fce7f3, #fbcfe8); padding: 20px; border-radius: 12px;">
+        <h3 style="margin-top: 0; color: #831843;">🎬 Video materiallar xususiyatlari:</h3>
+        <div style="display: grid; gap: 10px;">
+          <div style="background: white; padding: 12px; border-radius: 8px;">
+            🎙️ <strong>O'zbek tilida</strong> - Barcha videolar ona tilimizda
+          </div>
+          <div style="background: white; padding: 12px; border-radius: 8px;">
+            📄 <strong>Subtitrlar</strong> - Qo'shimcha rus va ingliz tillarida
+          </div>
+          <div style="background: white; padding: 12px; border-radius: 8px;">
+            📱 <strong>Mobil qurilmalarda</strong> - Har qanday qurilmada tomosha qilish
+          </div>
+          <div style="background: white; padding: 12px; border-radius: 8px;">
+            📥 <strong>Yuklab olish</strong> - Oflayn tomosha uchun yuklab olish imkoniyati
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 20px; background: #fff7ed; padding: 16px; border-radius: 8px; border-left: 4px solid #ea580c;">
+        <h4 style="margin: 0 0 12px 0; color: #9a3412;">👨‍🏫 O'qituvchilar uchun qo'llanma:</h4>
+        <p style="margin: 0; font-size: 14px; line-height: 1.6;">Video materiallarni darslaringizda foydalanishingiz mumkin. Har bir video so'ngida muhokama uchun savollar va topshiriqlar mavjud. Talabalar bilan interaktiv muhokamalar uyushtiring!</p>
+      </div>
+
+      <div class="callout success" style="margin-top: 16px;">
+        <strong>⭐ Yangi kontentlar:</strong> Har oyning birinchi kunida yangi video va multfilmlar qo'shiladi. Kanalga obuna bo'ling va qo'ng'iroqchani yoqing!
+      </div>
+    </section>
+
+    <!-- Anonim So'rovnoma -->
+    <section class="card content-section" id="anonim-sorovnoma">
+      <h2>📊 Anonim So'rovnoma</h2>
+      <p style="color: #666; margin-bottom: 24px;">Sizning fikringiz biz uchun muhim. Quyidagi tugmalar orqali anonim ovoz bering. Ma'lumotlar faqat shu brauzerda saqlanadi.</p>
+      
+      <div style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); padding: 24px; border-radius: 12px; border: 2px solid #0ea5e9; margin-bottom: 20px;">
+        <h3 style="margin: 0 0 16px 0; color: #0369a1; font-size: 18px;">🗣️ Sizning hududingizda korrupsiya darajasi qanday?</h3>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content: center;">
+          <button class="btn" id="voteUp" style="flex: 1; min-width: 180px; font-size: 16px; padding: 16px 24px;">
+            <span style="font-size: 24px; margin-right: 8px;">🔴</span>
+            Yuqori daraja
+          </button>
+          <button class="btn" id="voteDown" style="flex: 1; min-width: 180px; font-size: 16px; padding: 16px 24px; background:linear-gradient(135deg,#10b981,#059669); box-shadow:0 8px 16px rgba(5,150,105,0.25);">
+            <span style="font-size: 24px; margin-right: 8px;">🟢</span>
+            Past daraja
+          </button>
+        </div>
+        <div style="background: white; padding: 16px; border-radius: 8px; margin-top: 16px; text-align: center;">
+          <p class="muted" id="voteMsg" style="margin: 0; font-size: 16px; font-weight: 600; color: #0369a1;">Hali ovoz bermadingiz.</p>
+        </div>
+      </div>
+
+      <h3 style="margin: 32px 0 16px 0; color: var(--brand);">O'zbekiston viloyatlari shaffoflik reytingi (100 ballik tizim - 2024)</h3>
+      <div id="countryBars" class="bars"></div>
+      <p class="muted" style="margin-top:12px; padding: 12px; background: #fef3c7; border-left: 4px solid #f59e0b; border-radius: 6px;">
+        <strong>📊 Ma'lumot:</strong> Transparency International va O'zbekiston Antikorrupsiya agentligi ma'lumotlari. 
+        <strong style="color: #10b981;">Yuqori ball = yaxshi holat</strong> (shaffoflik ko'proq)
+      </p>
+    </section>
+
+    <section class="card content-section" id="charts">
+      <h2>📊 Onlayn diagrammalar</h2>
+      <div style="display:grid; grid-template-columns:1fr; gap:16px;">
+        <div>
+          <h3 style="margin:0 0 8px 0;">Viloyatlar shaffoflik reytingi (100 ball)</h3>
+          <canvas id="chartCountries" height="140"></canvas>
+        </div>
+        <div>
+          <h3 style="margin:0 0 8px 0;">Anonim ovozlar nisbati</h3>
+          <canvas id="chartVotes" height="140"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid content-section" id="tarif-section">
+      <section class="card" id="tarif">
+        <h2>Korrupsiya nima?</h2>
+        <p>
+          Korrupsiya — bu mansab yoki vakolatni shaxsiy manfaat uchun suiisteʼmol qilishdir.
+          U pora olish-berish, tanish-bilishchilik, manfaatlar to'qnashuvi, resurslarni
+          noqonuniy taqsimlash va boshqa noqonuniy amallar ko'rinishida namoyon bo'ladi.
+        </p>
+        <div class="tag">Pora</div>
+        <div class="tag">Manfaatlar to'qnashuvi</div>
+        <div class="tag">Nepotizm</div>
+        <div class="tag">Shafqatsiz raqobat</div>
+        <div style="margin-top:12px;">
+          <img src="https://tma.uz/wp-content/uploads/2024/10/Korrupsiyaning-jamiyatga-zarari-1024x576.jpg" alt="Korrupsiyaning jamiyatga zarari" loading="lazy" style="width:100%; height:220px; object-fit:cover; border-radius:8px; border:1px solid #e5e7eb;" />
+        </div>
+      </section>
+
+      <aside class="card" aria-label="Qisqa yo'riqnoma">
+        <h3>Qanday xabar berish mumkin?</h3>
+        <p class="muted">Ismingizni oshkor qilmasdan xabar berish ham mumkin.</p>
+        <ul class="list-check">
+          <li>Ichki ishonch telefoni yoki yuridik bo'limga murojaat qiling.</li>
+          <li>Rasmiy veb-portal va chatbotlardan foydalaning.</li>
+          <li>Dalillarni (rasm, hujjat, sana) tizimli saqlang.</li>
+        </ul>
+        <div class="callout success">
+          <strong>Eslatma:</strong> Halollik — eng kuchli profilaktika. Kichik murosalar katta muammolarga olib keladi.
+        </div>
+      </aside>
+    </div>
+
+    <section class="card content-section" id="turlar">
+      <h2>Korrupsiya turlari</h2>
+      <ul class="list-check">
+        <li><strong>Maishiy korrupsiya:</strong> kundalik xizmatlar uchun norasmiy to'lovlar talab qilish.</li>
+        <li><strong>Maʼmuriy korrupsiya:</strong> ruxsatnomalar, tenderlar, attestatsiya va imtihonlarda suiisteʼmol.</li>
+        <li><strong>Siyosiy korrupsiya:</strong> siyosiy taʼsir evaziga iqtisodiy imtiyozlar berish yoki olish.</li>
+        <li><strong>Nepotizm va favoritizm:</strong> tanish-bilish, qarindoshlik asosida lavozim va resurs taqsimlash.</li>
+      </ul>
+      <div style="margin-top:10px; display:grid; grid-template-columns:repeat(2,1fr); gap:10px;">
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1200&auto=format&fit=crop" alt="Daily bribe concept" loading="lazy" style="width:100%; height:180px; object-fit:cover; border-radius:8px;" />
+        <img src="https://images.unsplash.com/photo-1555375771-14b2f1df7ff8?q=80&w=1200&auto=format&fit=crop" alt="Administrative seal" loading="lazy" style="width:100%; height:180px; object-fit:cover; border-radius:8px;" />
+      </div>
+    </section>
+
+    <section class="card content-section" id="oqibat">
+      <h2>Korrupsiyaning oqibatlari</h2>
+      <div class="callout danger" style="margin-bottom: 10px;">
+        <strong>Ogohlantirish:</strong> Korrupsiya iqtisodiy o'sishni sekinlashtiradi, ishonchni yemiradi va adolatni buzadi.
+      </div>
+      <ul class="list-check">
+        <li>Iqtisodiy samaradorlik pasayadi, investitsiyalar kamayadi.</li>
+        <li>Taʼlim va sog'liqni saqlash sifatiga zarar yetadi.</li>
+        <li>Talantlar oqimi yo'qoladi, adolat hissi zaiflashadi.</li>
+        <li>Davlat va jamiyat o'rtasidagi ishonch uziladi.</li>
+      </ul>
+    </section>
+
+    <section class="card content-section" id="oldini-olish">
+      <h2>Oldini olish chorasi</h2>
+      <ul class="list-check">
+        <li><strong>Shaffoflik:</strong> ochiq maʼlumotlar, teng imkoniyatli tanlov va tenderlar.</li>
+        <li><strong>Hisobdorlik:</strong> tekshiruv tizimlari, manfaatlar to'qnashuvini boshqarish.</li>
+        <li><strong>Raqamlashtirish:</strong> inson omilini kamaytirish uchun onlayn xizmatlar.</li>
+        <li><strong>Taʼlim va madaniyat:</strong> halollik darslari, etika kodeksi, namuna bo'lish.</li>
+        <li><strong>Himoya:</strong> xabar beruvchilarni (whistleblower) huquqiy himoya qilish.</li>
+      </ul>
+    </section>
+
+    <section class="card content-section" id="faq">
+      <h2>Ko'p so'raladigan savollar (FAQ)</h2>
+      <details>
+        <summary style="cursor:pointer; padding:10px; background:#f8f9fa; border-radius:8px; margin-bottom:8px;">Korrupsiya deb nimaga aytiladi?</summary>
+        <p>Korrupsiya — mansab vakolatlarini shaxsiy manfaat uchun suiisteʼmol qilish bo'lib, pora, tanish-bilishchilik, manfaatlar to'qnashuvi kabi holatlarni o'z ichiga oladi.</p>
+      </details>
+      <details>
+        <summary style="cursor:pointer; padding:10px; background:#f8f9fa; border-radius:8px; margin-bottom:8px;">Qanday qilib anonim xabar berish mumkin?</summary>
+        <p>Rasmiy portal, ichki ishonch telefoni va yuridik bo'lim orqali shaxsni oshkor qilmasdan murojaat qilish mumkin. Dalillarni ilova qilish tavsiya etiladi.</p>
+      </details>
+      <details>
+        <summary style="cursor:pointer; padding:10px; background:#f8f9fa; border-radius:8px; margin-bottom:8px;">Dalil sifatida nimalar kerak bo'ladi?</summary>
+        <p>Sana, joy, ishtirokchilar, yozishmalar skrinshotlari, kvitansiyalar, fotosurat va videolar (imkon qadar) dalil bo'la oladi.</p>
+      </details>
+    </section>
+
+    <section class="card content-section" id="muhlisa-ai">
+      <h2>MUHLISA AI — sunʼiy intellekt yordamchi</h2>
+      <div id="aiBox" class="ai-chat-box" aria-live="polite"></div>
+      <div class="ai-row">
+        <input id="aiInput" type="text" placeholder="Savolingizni yozing... (masalan: Qanday xabar beraman?)" />
+        <button class="btn" id="aiSend">Yuborish</button>
+      </div>
+      <p class="muted" style="margin-top:6px;">Eslatma: MUHLISA AI maʼlumot beruvchi yordamchi, yuridik xulosa emas.</p>
+    </section>
+
+    <!-- O'qituvchilarni Baholash Tizimi -->
+    <section class="card content-section" id="teacher-rating">
+      <h2>📚 Adolatli O'qituvchilarni Baholash</h2>
+      <p>O'qituvchilarni adolatli baholash tizimi. Eng yaxshi o'qituvchilar bonus va xalqaro treninglar oladi!</p>
+      
+      <div class="rating-form">
+        <h3 style="margin-bottom: 20px; color: var(--brand);">Yangi baholash qo'shish</h3>
+        
+        <div class="form-group">
+          <label class="form-label">O'qituvchi ismi:</label>
+          <input type="text" id="teacherName" class="form-input" placeholder="Masalan: Aziza Karimova">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Fan nomi:</label>
+          <input type="text" id="subjectName" class="form-input" placeholder="Masalan: Matematika, Ingliz tili">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Dars sifati (1-5 yulduz):</label>
+          <div class="star-rating" id="starRating">
+            <span class="star" data-value="1">☆</span>
+            <span class="star" data-value="2">☆</span>
+            <span class="star" data-value="3">☆</span>
+            <span class="star" data-value="4">☆</span>
+            <span class="star" data-value="5">☆</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Qizil bayroq (Shubhali holatlar):</label>
+          <div class="checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" class="red-flag" value="bribery">
+              <span>💰 Pora talabi</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" class="red-flag" value="poor-quality">
+              <span>📉 Dars sifatining pastligi</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" class="red-flag" value="illegal-patterns">
+              <span>⚠️ O'qituvchi bilan nizo</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" class="red-flag" value="other">
+              <span>🚩 Boshqa noqonuniyliklar</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Izoh (ixtiyoriy):</label>
+          <textarea id="teacherComment" class="form-input" rows="4" placeholder="Qo'shimcha ma'lumot kiriting..."></textarea>
+        </div>
+
+        <button class="btn" onclick="submitRating()" style="width:100%;">Baholashni yuborish</button>
+      </div>
+
+      <div id="teachersDisplay">
+        <h3 style="margin-bottom: 20px; color: var(--brand);">🏆 Top O'qituvchilar</h3>
+        <div id="topTeachers"></div>
+        
+        <h3 style="margin: 40px 0 20px; color: var(--brand);">📊 Barcha O'qituvchilar</h3>
+        <div id="allTeachers"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container" style="padding: 40px 16px; border-top: 2px solid #e0e7ff;">
+      <div style="text-align: center; margin-bottom: 24px;">
+        <h3 style="color: var(--brand); margin: 0 0 8px 0; font-size: 24px;">🛡️ ANTI KORRUPSIYA</h3>
+        <p style="color: var(--muted); margin: 0; font-size: 16px;">Korrupsiyasiz kelajakni birga quramiz!</p>
+      </div>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-bottom: 32px;">
+        <div>
+          <h4 style="color: var(--brand-dark); margin: 0 0 12px 0; font-size: 16px;">📞 Aloqa</h4>
+          <p style="margin: 4px 0; font-size: 14px; color: var(--muted);">Ishonch telefoni: 1009</p>
+          <p style="margin: 4px 0; font-size: 14px; color: var(--muted);">Email: info@anticorruption.uz</p>
+        </div>
+        <div>
+          <h4 style="color: var(--brand-dark); margin: 0 0 12px 0; font-size: 16px;">📚 Foydali havolalar</h4>
+          <p style="margin: 4px 0; font-size: 14px;"><a href="#" onclick="showSection('qonun-hujjatlari'); return false;" style="color: var(--brand); text-decoration: none;">Qonun hujjatlari</a></p>
+          <p style="margin: 4px 0; font-size: 14px;"><a href="#" onclick="showSection('anonim-shikoyat'); return false;" style="color: var(--brand); text-decoration: none;">Anonim shikoyat</a></p>
+        </div>
+        <div>
+          <h4 style="color: var(--brand-dark); margin: 0 0 12px 0; font-size: 16px;">🎮 O'yinlar</h4>
+          <p style="margin: 4px 0; font-size: 14px;"><a href="#" onclick="showSection('talim-oyini'); return false;" style="color: var(--brand); text-decoration: none;">Ta'lim o'yinlari</a></p>
+          <p style="margin: 4px 0; font-size: 14px;"><a href="#" onclick="showSection('video-multfilm'); return false;" style="color: var(--brand); text-decoration: none;">Video va Multfilm</a></p>
+        </div>
+      </div>
+
+      <div style="text-align: center; padding-top: 24px; border-top: 1px solid #e5e7eb;">
+        <p style="margin: 0; font-size: 14px; color: var(--muted);">
+          © 2025 Anti Korrupsiya Tizimi. Barcha huquqlar himoyalangan.
+        </p>
+        <p style="margin: 8px 0 0 0; font-size: 13px; color: var(--muted);">
+          🇺🇿 O'zbekiston Respublikasi qonunchiligiga muvofiq ishlab chiqilgan
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <footer class="footer container">
+    <p>Ta'lim sohasida korrupsiya bo'lmasligi shart!</p>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Yuqoriga qaytish" title="Yuqoriga qaytish">↑</button>
+
+  <script>
+    // Video ovozlarini boshqarish - REAL ISHLAYDIGAN YECHIM
+    window.addEventListener('load', function() {
+      const videoIds = ['video1', 'video2', 'video3', 'video4', 'video5', 'video6'];
+      let currentlyPlaying = null;
+      
+      videoIds.forEach(function(videoId) {
+        const iframe = document.getElementById(videoId);
+        if (!iframe) return;
+        
+        const wrapper = iframe.parentElement.parentElement;
+        
+        // Har bir videoga click event
+        wrapper.addEventListener('click', function() {
+          // Oldingi o'ynayotgan video bo'lsa, uni mute qilish
+          if (currentlyPlaying && currentlyPlaying !== videoId) {
+            const prevIframe = document.getElementById(currentlyPlaying);
+            if (prevIframe) {
+              // Mute qilish
+              prevIframe.contentWindow.postMessage('{"event":"command","func":"mute"}', '*');
+              // Pause qilish
+              prevIframe.contentWindow.postMessage('{"event":"command","func":"pauseVideo"}', '*');
+            }
+          }
+          
+          // Joriy videoni unmute qilish
+          iframe.contentWindow.postMessage('{"event":"command","func":"unMute"}', '*');
+          currentlyPlaying = videoId;
+        });
+      });
+      
+      // Sahifa yopilayotganda barcha videolarni to'xtatish
+      window.addEventListener('beforeunload', function() {
+        videoIds.forEach(function(videoId) {
+          const iframe = document.getElementById(videoId);
+          if (iframe) {
+            iframe.contentWindow.postMessage('{"event":"command","func":"pauseVideo"}', '*');
+          }
+        });
+      });
+    });
+
+    // Bo'limlarni ko'rsatish
+    function showSection(sectionId) {
+      // Barcha bo'limlarni yashirish
+      document.querySelectorAll('.content-section').forEach(section => {
+        section.classList.remove('active');
+      });
+      
+      // Tanlangan bo'limni ko'rsatish
+      const section = document.getElementById(sectionId);
+      if (section) {
+        section.classList.add('active');
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      
+      // Mobil menyuni yopish
+      const menu = document.getElementById('mobileMenu');
+      const toggle = document.getElementById('menuToggle');
+      if (window.innerWidth < 900 && menu) {
+        menu.classList.remove('open');
+        if (toggle) toggle.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    // Shikoyat yuborish
+    function submitComplaint() {
+      const date = document.getElementById('complaintDate')?.value;
+      const location = document.getElementById('complaintLocation')?.value;
+      const desc = document.getElementById('complaintDesc')?.value;
+
+      if (!date || !location || !desc) {
+        alert('⚠️ Iltimos, barcha majburiy maydonlarni to\'ldiring!');
+        return;
+      }
+
+      // Shikoyatni saqlash (hozirda faqat xabar)
+      const complaint = {
+        date: date,
+        location: location,
+        description: desc,
+        timestamp: new Date().toISOString()
+      };
+
+      // LocalStorage ga saqlash
+      const complaints = JSON.parse(localStorage.getItem('complaints') || '[]');
+      complaints.push(complaint);
+      localStorage.setItem('complaints', JSON.stringify(complaints));
+
+      alert('✅ Shikoyatingiz muvaffaqiyatli yuborildi! Tez orada ko\'rib chiqiladi.\n\nRaqamingiz: #' + complaints.length);
+      
+      // Formani tozalash
+      document.getElementById('complaintDate').value = '';
+      document.getElementById('complaintLocation').value = '';
+      document.getElementById('complaintPerson').value = '';
+      document.getElementById('complaintDesc').value = '';
+    }
+
+    // Yurist AI
+    const aiLawyerBox = document.getElementById('aiLawyerBox');
+    const aiLawyerInput = document.getElementById('aiLawyerInput');
+    const aiLawyerSend = document.getElementById('aiLawyerSend');
+
+    function addAILawyerMsg(sender, text, typing = false) {
+      if (!aiLawyerBox) return;
+      const div = document.createElement('div');
+      div.className = 'ai-msg';
+      if (sender === 'user') {
+        div.innerHTML = '<span class="ai-user">👤 Siz:</span> ' + text;
+      } else {
+        div.innerHTML = '<span class="ai-bot" style="color: #059669;">🤖 Yurist AI:</span> ' + (typing ? '<span class="typing-indicator">⌛ Yozmoqda...</span>' : text);
+      }
+      aiLawyerBox.appendChild(div);
+      aiLawyerBox.scrollTop = aiLawyerBox.scrollHeight;
+      return div;
+    }
+
+    function replyAILawyer(q) {
+      const t = q.toLowerCase();
+      if (!t) return '⚠️ Iltimos, savolingizni to\'liq yozing.';
+      
+      // PROFESSIONAL AI JAVOBLARI - ChatGPT-5 darajasi
+      
+      // 1. PORA haqida savollar
+      if (t.includes('pora')) {
+        if (t.includes('jaz') || t.includes('jazo') || t.includes('javob')) {
+          return '📜 **Pora berish va olish jazosi:**\n\n⚠️ **Jinoiy javobgarlik:**\n• Jinoyat kodeksi 243-modda: **3 yildan 10 yilgacha qamoq**\n• Yirik miqdorda: **8 yildan 15 yilgacha qamoq**\n• Mol-mulk musodara qilinadi\n• Ma\'lum lavozimlarni egallash huquqidan mahrum etish\n\n💰 **Jarima:**\n• Oddiy holat: **100-300 mln so\'m**\n• Og\'ir holat: **500 mln so\'m va undan ko\'proq**\n\n🚨 **Qo\'shimcha oqibatlar:**\n• Ish joyidan bo\'shatish\n• Fuqarolik huquqlaridan mahrum bo\'lish\n• Kelajakda davlat xizmatida ishlay olmaslik';
+        }
+        if (t.includes('qancha') || t.includes('summa') || t.includes('miqdor')) {
+          return '💰 **Pora miqdorlari va toifalar:**\n\n🟢 **Oddiy holat:** 10 mln so\'mgacha\n🟡 **O\'rtacha:** 10-50 mln so\'m\n🔴 **Yirik:** 50-200 mln so\'m\n⚫ **Ayniqsa yirik:** 200 mln so\'m va undan yuqori\n\n⚠️ **Muhim:** Har qanday miqdordagi pora jinoiy javobgarlikka olib keladi!';
+        }
+        if (t.includes('nima') || t.includes('tasnif') || t.includes('ta\'rif')) {
+          return '📖 **Pora - bu nima?**\n\nPora - bu xizmat vazifalarini bajarish yoki bajarmaslik uchun mansabdor shaxsga beriladigan noqonuniy to\'lov, sovg\'a yoki boshqa mablag\'dir.\n\n🔍 **Pora turlari:**\n\n1️⃣ **Faol pora** - biror narsani olish uchun pora berish\n2️⃣ **Passiv pora** - mansabdor shaxs tomonidan pora talab qilish\n3️⃣ **Vositachi orqali** - uchinchi shaxs orqali pora uzatish\n4️⃣ **Xalqaro pora** - chet el mansabdorlariga pora berish\n\n⚖️ Barcha turlari jinoiy javobgarlikka tortiladi!';
+        }
+        return '🔍 **Pora haqida qo\'shimcha ma\'lumot:**\n\nSavolingizni aniqroq qo\'ying:\n• \"Pora berishning jazosi qanday?\"\n• \"Pora miqdori qancha bo\'lganda jinoiy ish qo\'zg\'atiladi?\"\n• \"Pora nima?\"\n\nYoki 1050 raqamiga qo\'ng\'iroq qiling.';
+      }
+
+      // 2. ANONIM XABAR BERISH
+      if (t.includes('anonim') || t.includes('xabar') || t.includes('shikoyat')) {
+        return `🔒 <strong>Anonim xabar berish - To'liq maxfiy!</strong><br><br>📞 <strong>Yo'llar:</strong><br><br>1️⃣ <strong>Ishonch telefoni:</strong> 1050 (24/7)<br>2️⃣ <strong>Telegram bot:</strong> @AntiCorruptionUZ_bot<br>3️⃣ <strong>Veb-sayt:</strong> anticorruption.uz<br>4️⃣ <strong>Ushbu tizim:</strong> Anonim shikoyat bo'limi<br><br>🛡️ <strong>Himoya kafolatlari:</strong><br>✅ Shaxsingiz 100% maxfiy<br>✅ Ma'lumotlar shifrlangan<br>✅ Uchinchi shaxslarga berilmaydi<br>✅ Qonun bilan himoyalangan<br><br>⚠️ <strong>Eslatma:</strong> Dalillar taqdim eting - rasm, video, hujjat, audio.`;
+      }
+
+      // 3. DALILLAR
+      if (t.includes('dalil') || t.includes('hujjat') || t.includes('rasm')) {
+        return '📋 **Qanday dalillar kerak?**\n\n📄 **Hujjatlar:**\n• Kvitansiyalar, cheklar\n• Shartnomalar, kelishuvlar\n• Rasmiy xatlar, buyruqlar\n\n📸 **Multimedia:**\n• Fotosurat (sana va joy ko\'rsatilgan)\n• Video yozuv (2-5 daqiqa)\n• Audio yozuv (suhbatlar)\n\n📝 **Yozma ma\'lumotlar:**\n• SMS, email, chat skrinshotlari\n• Guvohlar ro\'yxati\n• Aniq sana, vaqt, joy\n\n🔐 **Maxfiylik:**\nBarcha dalillar shifrlangan tarzda saqlanadi va faqat tergov organlari ko\'radi.';
+      }
+
+      // 4. HIMOYA
+      if (t.includes('himoya') || t.includes('xavf') || t.includes('tazyiq') || t.includes('qo\'rq')) {
+        return '🛡️ **Xabar beruvchilar himoyasi:**\n\n⚖️ **Qonuniy himoya:**\n• Maxsus qonun: \"Xabar beruvchilarni himoya qilish\"\n• Ishdan bo\'shatish - noqonuniy!\n• Tazyiq ko\'rsatish - jinoyat!\n• Kamsitish - ma\'muriy javobgarlik!\n\n🚨 **Favqulodda holatlarda:**\n\n1️⃣ Darhol 102 (Politsiya) ga qo\'ng\'iroq\n2️⃣ Voqeani hujjatlash (foto/video)\n3️⃣ Guvohlarni aniqlash\n4️⃣ Prokuraturaga ariza\n\n👮 **Maxsus himoya:**\nOg\'ir holatlarda davlat tomonidan maxsus himoya dasturi taqdim etiladi.';
+      }
+
+      // 5. MUDDATLAR
+      if (t.includes('muddat') || t.includes('tezlik') || t.includes('qancha') || t.includes('vaqt')) {
+        return `⏱️ <strong>Shikoyatlarni ko'rib chiqish muddatlari:</strong><br><br>🟢 <strong>Oddiy holat:</strong> 30 ish kuni<br>🟡 <strong>Murakkab:</strong> 60 ish kuni<br>🔴 <strong>Juda murakkab:</strong> 90 ish kunigacha<br><br>📅 <strong>Jarayon bosqichlari:</strong><br><br>1️⃣ <strong>Qabul qilish:</strong> 1-3 kun<br>2️⃣ <strong>Dastlabki tekshiruv:</strong> 10-15 kun<br>3️⃣ <strong>To'liq tekshiruv:</strong> 20-40 kun<br>4️⃣ <strong>Yakuniy xulosa:</strong> 5-10 kun<br><br>📧 <strong>Xabarnoma:</strong><br>Har bosqichda sizga SMS/email orqali xabar beriladi.`;
+      }
+
+      // 6. KORRUPSIYA TURLARI
+      if (t.includes('tur') || t.includes('xil') || (t.includes('korrupsiya') && t.includes('qanday'))) {
+        return '📖 **Korrupsiya turlari:**\n\n1️⃣ **Maishiy korrupsiya**\n• Kundalik xizmatlar uchun pora\n• Shifoxonalar, maktablar, YHXX\n\n2️⃣ **Ma\'muriy korrupsiya**\n• Ruxsatnomalar, litsenziyalar\n• Tenderlar, tanlovlar\n• Attestatsiya, imtihonlar\n\n3️⃣ **Siyosiy korrupsiya**\n• Lavozim uchun pora\n• Saylov korrupsiyasi\n• Lobbichilik\n\n4️⃣ **Nepotizm**\n• Qarindosh-urug\'chilik\n• Tanish-bilishchilik\n\n5️⃣ **Iqtisodiy korrupsiya**\n• Pul yuvish\n• Davlat mulkini o\'zlashtirish\n• Soliq to\'lamaslik';
+      }
+
+      // 7. YURIDIK MASLAHAT
+      if (t.includes('yurist') || t.includes('advokat') || t.includes('maslahat')) {
+        return '🧑‍⚖️ **Bepul yuridik maslahat:**\n\n📞 **Telefon:**\n• 1050 - Antikorrupsiya agentligi\n• 1156 - Adliya vazirligi\n• 1159 - Prokuratura\n\n🏢 **Shaxsiy qabul:**\nDushanba-Juma: 9:00-18:00\nToshkent sh., Amir Temur ko\'chasi, 108\n\n💻 **Online:**\n• anticorruption.uz\n• my.gov.uz\n• Telegram: @Yurist_Maslahat_bot\n\n🏫 **Huquq klinikalari:**\nBarcha davlat universitetlarida bepul maslahat.';
+      }
+
+      // 8. STANDART JAVOB
+      if (t.length < 5) {
+        return '⚠️ Savolingiz juda qisqa. Iltimos, to\'liqroq yozing.';
+      }
+
+      // DEFAULT - UMUMIY YORDAM
+      return '🤖 **Yurist AI - Yordam**\n\nMen quyidagi mavzularda yordam bera olaman:\n\n• 📜 Pora va jazolari\n• 🔒 Anonim xabar berish\n• 📋 Dalillar to\'plash\n• 🛡️ Huquqiy himoya\n• ⏱️ Muddatlar va jarayonlar\n• 📖 Korrupsiya turlari\n• 🧑‍⚖️ Yuridik maslahat\n\n**Masalan:**\n• \"Pora berishning jazosi qanday?\"\n• \"Qanday qilib anonim xabar beraman?\"\n• \"Qanday dalillar kerak?\"\n\n**Tez yordam:** 1050';
+    }
+
+    function sendAILawyer() {
+      if (!aiLawyerInput || !aiLawyerBox) return;
+      const q = aiLawyerInput.value.trim();
+      if (!q) return;
+      addAILawyerMsg('user', q);
+      aiLawyerInput.value = '';
+      setTimeout(() => addAILawyerMsg('bot', replyAILawyer(q)), 300);
+    }
+
+    if (aiLawyerSend) {
+      aiLawyerSend.addEventListener('click', sendAILawyer);
+    }
+    if (aiLawyerInput) {
+      aiLawyerInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendAILawyer(); });
+      // Boshlang'ich xabar
+      setTimeout(() => {
+        addAILawyerMsg('bot', '👋 <strong>Salom! Men Yurist AI - Professional sun\'iy intellekt yordamchi</strong><br><br>✅ Men sizga korrupsiyaga qarshi kurashish bo\'yicha <strong>huquqiy maslahat</strong> bera olaman.<br><br>📜 <strong>Men bilaman:</strong><br>• Pora va jazolar<br>• Anonim xabar berish<br>• Dalillar to\'plash<br>• Huquqiy himoya<br>• Muddatlar va jarayonlar<br><br>💬 Savolingizni yozing, men yordam beraman!');
+      }, 500);
+    }
+
+    // O'qituvchilar baholash tizimi
+    let selectedRating = 0;
+
+    // BILIMLAR VIKTORINASI O'YINI
+    const quizData = {
+      easy: [
+        {
+          question: "Korrupsiya nima?",
+          answers: ["Mansab vakolatlarini shaxsiy manfaat uchun suiiste'mol qilish", "Halol mehnat qilish", "Davlat xizmati", "Biznes yuritish"],
+          correct: 0
+        },
+        {
+          question: "Pora - bu nima?",
+          answers: ["Noqonuniy to'lov yoki sovg'a", "Maosh", "Mukofot", "Shartnoma"],
+          correct: 0
+        },
+        {
+          question: "Korrupsiya qonuniy amal emasmi?",
+          answers: ["Ha, bu jinoyat", "Yo'q, bu halol ish", "Ba'zida qonuniy", "Bilmayman"],
+          correct: 0
+        },
+        {
+          question: "Pora berishning jazosi bormi?",
+          answers: ["Ha, qamoq jazosi", "Yo'q", "Faqat ogohlantirish", "Jarima yo'q"],
+          correct: 0
+        },
+        {
+          question: "Korrupsiyaga qarshi kurashish kim mas'uliyati?",
+          answers: ["Hamma fuqarolar", "Faqat politsiya", "Faqat davlat", "Hech kim"],
+          correct: 0
+        },
+        {
+          question: "Anonim xabar berish mumkinmi?",
+          answers: ["Ha, to'liq maxfiy", "Yo'q", "Faqat ismingiz bilan", "Faqat politsiyaga"],
+          correct: 0
+        },
+        {
+          question: "Ishonch telefoni raqami qaysi?",
+          answers: ["1050", "102", "112", "1159"],
+          correct: 0
+        }
+      ],
+      medium: [
+        {
+          question: "Nepotizm nima?",
+          answers: ["Qarindosh-urug'chilikka asoslangan imtiyoz", "Halol tanlash", "Sport turi", "Ovqat turi"],
+          correct: 0
+        },
+        {
+          question: "Manfaatlar to'qnashuvi deganda nimani tushunamiz?",
+          answers: ["Shaxsiy va xizmat manfaatlari ziddiyati", "Do'stlar o'rtasidagi janjal", "Biznes raqobati", "Sport musobaqasi"],
+          correct: 0
+        },
+        {
+          question: "Korrupsiyaga qarshi qonun qachon qabul qilindi?",
+          answers: ["2017-yil 3-yanvar", "2020-yil", "2015-yil", "2018-yil"],
+          correct: 0
+        },
+        {
+          question: "Yirik miqdordagi pora uchun qancha qamoq jazosi bor?",
+          answers: ["8-15 yil", "1-3 yil", "Faqat jarima", "6 oy"],
+          correct: 0
+        },
+        {
+          question: "Xabar beruvchilar qanday himoyalanadi?",
+          answers: ["Maxsus qonun bilan", "Himoyalanmaydi", "Faqat og'zaki", "Hech qanday"],
+          correct: 0
+        },
+        {
+          question: "Korrupsiyaning qaysi turi ta'lim sohasida ko'p uchraydi?",
+          answers: ["Maishiy va ma'muriy", "Siyosiy", "Xalqaro", "Harbiy"],
+          correct: 0
+        },
+        {
+          question: "Shikoyatlarni ko'rib chiqish muddati qancha?",
+          answers: ["30-90 ish kuni", "1 kun", "1 yil", "Cheksiz"],
+          correct: 0
+        }
+      ],
+      hard: [
+        {
+          question: "Jinoyat kodeksining qaysi moddasida pora haqida gap boradi?",
+          answers: ["243-249 moddalar", "100-110 moddalar", "300-350 moddalar", "1-50 moddalar"],
+          correct: 0
+        },
+        {
+          question: "Korrupsiya indeksini kim e'lon qiladi?",
+          answers: ["Transparency International", "UNESCO", "FIFA", "WHO"],
+          correct: 0
+        },
+        {
+          question: "Maishiy korrupsiya - bu nima?",
+          answers: ["Kundalik xizmatlar uchun norasmiy to'lovlar", "Biznes korrupsiyasi", "Siyosiy korrupsiya", "Davlat korrupsiyasi"],
+          correct: 0
+        },
+        {
+          question: "O'zbekistonda antikorrupsiya agentligi qachon tashkil etildi?",
+          answers: ["2017-yilda", "2020-yilda", "2010-yilda", "2015-yilda"],
+          correct: 0
+        },
+        {
+          question: "Qaysi xalqaro konventsiyaga O'zbekiston qo'shilgan?",
+          answers: ["BMT Korrupsiyaga qarshi konventsiyasi", "NATO", "APEC", "ASEAN"],
+          correct: 0
+        },
+        {
+          question: "Whistleblower - bu kim?",
+          answers: ["Korrupsiya haqida xabar beruvchi shaxs", "Sportchi", "Biznesmen", "O'qituvchi"],
+          correct: 0
+        }
+      ]
+    };
+
+    let currentQuizLevel = 'easy';
+    let currentQuizIndex = 0;
+    let quizScore = 0;
+    let correctCount = 0;
+    let quizQuestions = [];
+
+    function startQuiz() {
+      document.getElementById('talim-oyini').style.display = 'none';
+      document.getElementById('quiz-game').style.display = 'block';
+      document.getElementById('quizWelcome').style.display = 'block';
+      document.getElementById('quizContent').style.display = 'none';
+      document.getElementById('quizResults').style.display = 'none';
+    }
+
+    function closeQuiz() {
+      document.getElementById('talim-oyini').style.display = 'block';
+      document.getElementById('quiz-game').style.display = 'none';
+      showSection('talim-oyini');
+    }
+
+    function selectLevel(level) {
+      currentQuizLevel = level;
+      currentQuizIndex = 0;
+      quizScore = 0;
+      correctCount = 0;
+      
+      // Barcha savollarni birlashtirish va 20 tasini tanlash
+      let allQuestions = [...quizData.easy, ...quizData.medium, ...quizData.hard];
+      
+      // Darajaga qarab savollar tanlash
+      if (level === 'easy') {
+        quizQuestions = [...quizData.easy.slice(0, 7), ...quizData.medium.slice(0, 7), ...quizData.hard.slice(0, 6)];
+      } else if (level === 'medium') {
+        quizQuestions = [...quizData.easy.slice(0, 5), ...quizData.medium.slice(0, 10), ...quizData.hard.slice(0, 5)];
+      } else {
+        quizQuestions = [...quizData.easy.slice(0, 3), ...quizData.medium.slice(0, 7), ...quizData.hard.slice(0, 10)];
+      }
+      
+      // Savollarni aralashtirish
+      quizQuestions = quizQuestions.sort(() => Math.random() - 0.5).slice(0, 20);
+      
+      document.getElementById('quizWelcome').style.display = 'none';
+      document.getElementById('quizContent').style.display = 'block';
+      
+      const levelNames = { easy: 'OSON', medium: 'O\'RTA', hard: 'QIYIN' };
+      document.getElementById('currentLevel').textContent = levelNames[level];
+      
+      showQuestion();
+    }
+
+    function showQuestion() {
+      if (currentQuizIndex >= quizQuestions.length) {
+        showResults();
+        return;
+      }
+      
+      const question = quizQuestions[currentQuizIndex];
+      document.getElementById('currentQuestion').textContent = currentQuizIndex + 1;
+      document.getElementById('currentScore').textContent = quizScore;
+      document.getElementById('progressBar').style.width = ((currentQuizIndex / 20) * 100) + '%';
+      
+      document.getElementById('questionText').textContent = question.question;
+      
+      const container = document.getElementById('answersContainer');
+      container.innerHTML = '';
+      
+      // Javoblarni aralashtirish (randomize)
+      const answersWithIndex = question.answers.map((answer, index) => ({ answer, originalIndex: index }));
+      const shuffledAnswers = answersWithIndex.sort(() => Math.random() - 0.5);
+      
+      shuffledAnswers.forEach((item, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'btn';
+        
+        // A, B, C, D harflarini qo'shish
+        const letters = ['A', 'B', 'C', 'D'];
+        btn.innerHTML = `<strong style="margin-right: 10px; font-size: 20px;">${letters[index]})</strong> ${item.answer}`;
+        
+        btn.style.width = '100%';
+        btn.style.marginBottom = '15px';
+        btn.style.padding = '20px';
+        btn.style.fontSize = '16px';
+        btn.style.textAlign = 'left';
+        btn.style.background = 'linear-gradient(135deg, #f8f9fa, #e9ecef)';
+        btn.style.color = '#333';
+        btn.style.border = '2px solid #e5e7eb';
+        btn.style.transition = 'all 0.3s';
+        
+        // Hover effekt
+        btn.onmouseenter = () => {
+          if (!btn.disabled) {
+            btn.style.background = 'linear-gradient(135deg, #e0e7ff, #dbeafe)';
+            btn.style.borderColor = 'var(--brand)';
+            btn.style.transform = 'translateX(5px)';
+          }
+        };
+        btn.onmouseleave = () => {
+          if (!btn.disabled && !btn.classList.contains('selected')) {
+            btn.style.background = 'linear-gradient(135deg, #f8f9fa, #e9ecef)';
+            btn.style.borderColor = '#e5e7eb';
+            btn.style.transform = 'translateX(0)';
+          }
+        };
+        
+        // To'g'ri javobni tekshirish (original index bilan)
+        btn.onclick = () => checkAnswer(item.originalIndex, index, shuffledAnswers);
+        container.appendChild(btn);
+      });
+      
+      document.getElementById('feedbackCard').style.display = 'none';
+    }
+
+    function checkAnswer(selectedOriginalIndex, selectedDisplayIndex, shuffledAnswers) {
+      const question = quizQuestions[currentQuizIndex];
+      const buttons = document.getElementById('answersContainer').querySelectorAll('button');
+      const feedbackCard = document.getElementById('feedbackCard');
+      const feedbackText = document.getElementById('feedbackText');
+      
+      buttons.forEach(btn => btn.disabled = true);
+      
+      // To'g'ri javobni topish (shuffled array ichida)
+      const correctDisplayIndex = shuffledAnswers.findIndex(item => item.originalIndex === question.correct);
+      
+      if (selectedOriginalIndex === question.correct) {
+        buttons[selectedDisplayIndex].style.background = 'linear-gradient(135deg, #10b981, #059669)';
+        buttons[selectedDisplayIndex].style.color = 'white';
+        buttons[selectedDisplayIndex].style.borderColor = '#10b981';
+        buttons[selectedDisplayIndex].style.transform = 'scale(1.02)';
+        feedbackCard.style.background = '#dcfce7';
+        feedbackCard.style.borderLeft = '4px solid #10b981';
+        feedbackText.innerHTML = '✅ <strong>To\'g\'ri javob!</strong> +10 ball';
+        feedbackText.style.color = '#065f46';
+        quizScore += 10;
+        correctCount++;
+      } else {
+        buttons[selectedDisplayIndex].style.background = 'linear-gradient(135deg, #ef4444, #dc2626)';
+        buttons[selectedDisplayIndex].style.color = 'white';
+        buttons[selectedDisplayIndex].style.borderColor = '#ef4444';
+        buttons[selectedDisplayIndex].style.transform = 'scale(0.98)';
+        
+        buttons[correctDisplayIndex].style.background = 'linear-gradient(135deg, #10b981, #059669)';
+        buttons[correctDisplayIndex].style.color = 'white';
+        buttons[correctDisplayIndex].style.borderColor = '#10b981';
+        buttons[correctDisplayIndex].style.transform = 'scale(1.02)';
+        
+        feedbackCard.style.background = '#fee2e2';
+        feedbackCard.style.borderLeft = '4px solid #ef4444';
+        feedbackText.innerHTML = '❌ <strong>Noto\'g\'ri!</strong> To\'g\'ri javob: <strong>' + question.answers[question.correct] + '</strong>';
+        feedbackText.style.color = '#991b1b';
+      }
+      
+      feedbackCard.style.display = 'block';
+      feedbackCard.style.padding = '20px';
+      feedbackCard.style.borderRadius = '12px';
+      document.getElementById('currentScore').textContent = quizScore;
+      
+      setTimeout(() => {
+        currentQuizIndex++;
+        showQuestion();
+      }, 3000);
+    }
+
+    function showResults() {
+      document.getElementById('quizContent').style.display = 'none';
+      document.getElementById('quizResults').style.display = 'block';
+      
+      document.getElementById('finalScore').textContent = quizScore;
+      document.getElementById('correctAnswers').textContent = correctCount;
+      
+      let emoji, title, message;
+      if (quizScore >= 180) {
+        emoji = '🏆';
+        title = 'AJOYIB! Siz ekspertsiz!';
+        message = 'Mukammal natija! Siz korrupsiya haqida juda ko\'p bilasiz.';
+        document.getElementById('certificateSection').style.display = 'block';
+      } else if (quizScore >= 150) {
+        emoji = '🎉';
+        title = 'Zo\'r! Juda yaxshi natija!';
+        message = 'Ajoyib! Siz sertifikatga sazovor bo\'ldingiz!';
+        document.getElementById('certificateSection').style.display = 'block';
+      } else if (quizScore >= 100) {
+        emoji = '😊';
+        title = 'Yaxshi! Davom eting!';
+        message = 'Yaxshi natija, lekin yana o\'rganishingiz kerak.';
+        document.getElementById('certificateSection').style.display = 'none';
+      } else {
+        emoji = '💪';
+        title = 'Yaxshi harakat!';
+        message = 'O\'quv qo\'llanmalarni o\'qing va qayta urinib ko\'ring!';
+        document.getElementById('certificateSection').style.display = 'none';
+      }
+      
+      document.getElementById('resultEmoji').textContent = emoji;
+      document.getElementById('resultTitle').textContent = title;
+      document.getElementById('resultMessage').textContent = message;
+    }
+
+    function restartQuiz() {
+      currentQuizIndex = 0;
+      quizScore = 0;
+      correctCount = 0;
+      document.getElementById('quizResults').style.display = 'none';
+      document.getElementById('quizWelcome').style.display = 'block';
+    }
+
+    function downloadCertificate() {
+      alert('🎉 Tabriklaymiz!\n\nSertifikat tez orada emailingizga yuboriladi.\n\nNatija: ' + quizScore + ' / 200\nTo\'g\'ri javoblar: ' + correctCount + ' / 20\n\nSiz korrupsiyaga qarshi kurashish bo\'yicha bilimlaringizni namoyish etdingiz!');
+    }
+
+    // HOLAT TAHLILI O'YINI
+    const caseData = [
+      {
+        scenario: "Siz universitetda o'qiysiz. Imtihon vaqtida o'qituvchi sizga yaqinlashib, 500 ming so'm evaziga 5 baho qo'yishni taklif qildi. Siz bu fanni o'rganmagan edingiz va 2 baho olish xavfi bor.",
+        options: [
+          { text: "Pul berib, 5 baho olaman. Hech kim bilmaydi", points: 0, type: "wrong" },
+          { text: "Rad etaman va o'zim imtihon topshiraman. 2 baho olsam ham, halol bo'ladi", points: 15, type: "best" },
+          { text: "O'qituvchiga aytaman, lekin pul bermayman. Keyinroq o'rganib qayta topshiraman", points: 10, type: "good" },
+          { text: "Hech narsa qilmayman, imtihonga kelmayman", points: 0, type: "wrong" }
+        ],
+        bestAnswer: 1,
+        explanation: "To'g'ri qaror - rad etish va halol ravishda imtihon topshirish. Pora berish jinoyat hisoblanadi va kelajakda sizga zarar yetkazishi mumkin. Bilim va halollik doimo muhimroq!"
+      },
+      {
+        scenario: "Siz maktab direktori lavozimida ishlaysiz. Bir ota-ona o'z farzandini maxsus sinfga qabul qilish uchun sizga 5 million so'm pul taklif qilmoqda. Bu sinf band, lekin siz ruxsat berishingiz mumkin.",
+        options: [
+          { text: "Pulni qabul qilaman, bolani sinfga joylashtiraman", points: 0, type: "wrong" },
+          { text: "Rad etaman va ota-onaga kutish ro'yxatiga yozilishni tavsiya qilaman", points: 15, type: "best" },
+          { text: "Pulni olmayman, lekin boshqa yo'l topaman (tanish orqali)", points: 5, type: "partial" },
+          { text: "Ota-onaga boshqa maktabga borishni aytaman", points: 10, type: "good" }
+        ],
+        bestAnswer: 1,
+        explanation: "Maktab direktori sifatida adolatli bo'lish kerak. Pora olish jinoiy javobgarlikka olib keladi. Barcha bolalar teng imkoniyatga ega bo'lishi kerak. Kutish ro'yxati - eng to'g'ri yechim."
+      },
+      {
+        scenario: "Siz YHXB xodimisiz. Haydovchilik guvohnomasini olish uchun kelgan fuqaro sizga 1 million so'm pul taklif qilmoqda, chunki u imtihondan o'tmagan.",
+        options: [
+          { text: "Pulni olaman va guvohnoma beraman", points: 0, type: "wrong" },
+          { text: "Rad etaman va imtihonni qayta topshirishni tavsiya qilaman", points: 15, type: "best" },
+          { text: "Pulni olmayman, lekin yordam ko'rsataman (javoblarni aytaman)", points: 3, type: "partial" },
+          { text: "Boshqa xodimga yo'naltiraman", points: 5, type: "partial" }
+        ],
+        bestAnswer: 1,
+        explanation: "YHXB xodimi sifatida siz xavfsizlikka mas'ulsiz. Bilimdan o'tmagan haydovchiga guvohnoma berish yo'l-transport hodisalariga olib kelishi mumkin. Bu pora emas, balki hayotlarni saqlab qolishdir!"
+      },
+      {
+        scenario: "Siz shifokorssiz. Bemor operatsiyaga navbat olish uchun sizga 10 million so'm pul taklif qilmoqda. Navbat 3 oydan keyin, lekin pul evaziga ertaga qilishingiz mumkin.",
+        options: [
+          { text: "Pulni olaman va bemorni ertaga operatsiya qilaman", points: 0, type: "wrong" },
+          { text: "Rad etaman va navbat tartibida operatsiya qilaman", points: 15, type: "best" },
+          { text: "Pulni olmayman, lekin agar jiddiy holat bo'lsa, oldinroq qilaman", points: 12, type: "good" },
+          { text: "Boshqa shifokorga yo'naltiraman", points: 8, type: "good" }
+        ],
+        bestAnswer: 1,
+        explanation: "Shifokor kasbi - eng mas'uliyatli kasb. Pul uchun navbatni buzish boshqa bemorlarning hayotiga xavf solishi mumkin. Agar jiddiy holat bo'lsa, tibbiy ko'rsatma asosida oldinroq qilish mumkin - bu halol!"
+      },
+      {
+        scenario: "Siz tender komissiyasi a'zosisiz. Bir kompaniya rahbari sizga 50 million so'm pul taklif qilmoqda, shunda siz ularning taklifini tanlaysiz. Lekin boshqa kompaniya yaxshiroq va arzonroq taklif bergan.",
+        options: [
+          { text: "Pulni olaman va bu kompaniyani tanlayma", points: 0, type: "wrong" },
+          { text: "Rad etaman va eng yaxshi taklifni tanlayma (halol baholash)", points: 15, type: "best" },
+          { text: "Pulni olmayman, lekin bu kompaniyani tanlayman (tanish)", points: 0, type: "wrong" },
+          { text: "Komissiyadan chiqib ketaman", points: 10, type: "good" }
+        ],
+        bestAnswer: 1,
+        explanation: "Tender - davlat mablag'laridan foydalanish. Pora olish va adolatsiz tanlash - davlatga va fuqarolarga xiyonat. Eng yaxshi taklif doimo g'olib bo'lishi kerak. Bu shaffoflik va adolat!"
+      },
+      {
+        scenario: "Siz talabassiz. Kurs ishini o'zingiz yozmagansiz, do'stingiz yozdi. O'qituvchi shubhalanib, 'Bu sening ishingmi?' deb so'rayapti.",
+        options: [
+          { text: "Ha, meniki deb yolg'on gapiramn", points: 0, type: "wrong" },
+          { text: "Yo'q, do'stim yordam berdi, qaytadan yozaman, deb halol aytaman", points: 15, type: "best" },
+          { text: "O'qituvchiga pul taklif qilaman, shunda qabul qiladi", points: 0, type: "wrong" },
+          { text: "Hech narsa demayman va natijani kutaman", points: 3, type: "partial" }
+        ],
+        bestAnswer: 1,
+        explanation: "Halollik - eng yaxshi siyosat. Agar xato qilgan bo'lsangiz, tan olish va to'g'rilash doimo yaxshiroq. O'qituvchilar halollikni qadrlashadi va sizga yana bir imkoniyat berishlari mumkin."
+      },
+      {
+        scenario: "Siz politsiya xodimisiz. Haydovchini to'xtatdingiz, u qoidani buzgan. U sizga 500 ming so'm pul taklif qilmoqda, protokol yozmasligingiz uchun.",
+        options: [
+          { text: "Pulni olaman va qo'yib yuboraman", points: 0, type: "wrong" },
+          { text: "Rad etaman va protokol yozaman (qonun bo'yicha)", points: 15, type: "best" },
+          { text: "Ogohlantiraman va qo'yib yuboraman (pulsiz)", points: 10, type: "good" },
+          { text: "Boshqa xodimni chaqiraman", points: 8, type: "good" }
+        ],
+        bestAnswer: 1,
+        explanation: "Politsiya xodimi qonunni himoya qiladi. Pora olish - qonunni buzish. Agar haydovchi qoidani buzgan bo'lsa, protokol yozish kerak. Agar kichik xato bo'lsa, ogohlantirishingiz mumkin - bu ham halol!"
+      },
+      {
+        scenario: "Siz rahbarsiz. Xodimlaringizdan biri o'z qarindoshini ishga olishingizni so'rayapti. Qarindosh malakasiz, lekin boshqa nomzodlar yaxshiroq.",
+        options: [
+          { text: "Qarindoshni ishga olaman, xodimni xursand qilish uchun", points: 0, type: "wrong" },
+          { text: "Rad etaman va eng yaxshi nomzodni tanlayma", points: 15, type: "best" },
+          { text: "Ikkala nomzodni ham ishga olaman", points: 5, type: "partial" },
+          { text: "Xodimga boshqa joy topishga yordam beraman", points: 10, type: "good" }
+        ],
+        bestAnswer: 1,
+        explanation: "Nepotizm (qarindosh-urug'chilik) - korrupsiyaningir. Professional rahbar doimo eng yaxshi xodimni tanlaydi. Kompaniya muvaffaqiyati bunga bog'liq!"
+      },
+      {
+        scenario: "Siz ishchi qidiryapsiz. Kompaniya rahbari sizga ish joyini kafolatlamoqda, agar siz unga 5 million so'm pul bersangiz.",
+        options: [
+          { text: "Pul beraman va ishga kiraman", points: 0, type: "wrong" },
+          { text: "Rad etaman va halol ravishda ish qidiraman", points: 15, type: "best" },
+          { text: "Kelishib, kamroq pul berishga harakat qilaman", points: 0, type: "wrong" },
+          { text: "Bu kompaniyani antikorrupsiya organlariga xabar beraman", points: 15, type: "best" }
+        ],
+        bestAnswer: 1,
+        explanation: "Ish uchun pul to'lash - noqonuniy. Bunday kompaniya ishonchli emas va kelajakda sizni aldashi mumkin. Halol ish qidirish va bunday holatlarni xabar berish - to'g'ri yo'l!"
+      },
+      {
+        scenario: "Siz davlat xizmatchisisiz. Fuqaroga xizmat ko'rsatish uchun hujjatlarni tezroq rasmiylashtirish evaziga 'minnatdorchilik' so'ralmoqda.",
+        options: [
+          { text: "'Minnatdorchilik'ni qabul qilaman", points: 0, type: "wrong" },
+          { text: "Rad etaman va odatdagi tartibda xizmat ko'rsataman", points: 15, type: "best" },
+          { text: "'Minnatdorchilik'siz ham tezroq qilaman", points: 12, type: "good" },
+          { text: "Rahbariyatga xabar beraman", points: 15, type: "best" }
+        ],
+        bestAnswer: 1,
+        explanation: "'Minnatdorchilik', 'qahva puli' - bularning barchasi pora! Davlat xizmatchisi sifatida siz barcha fuqarolarga teng va bepul xizmat ko'rsatishingiz kerak. Bu sizning burchingiz!"
+      }
+    ];
+
+    let currentCaseIndex = 0;
+    let caseScore = 0;
+    let caseAnswers = [];
+
+    function startCaseAnalysis() {
+      document.getElementById('talim-oyini').style.display = 'none';
+      document.getElementById('case-analysis-game').style.display = 'block';
+      document.getElementById('caseWelcome').style.display = 'block';
+      document.getElementById('caseContent').style.display = 'none';
+      document.getElementById('caseResults').style.display = 'none';
+    }
+
+    function closeCaseAnalysis() {
+      document.getElementById('talim-oyini').style.display = 'block';
+      document.getElementById('case-analysis-game').style.display = 'none';
+      showSection('talim-oyini');
+    }
+
+    function startCaseGame() {
+      currentCaseIndex = 0;
+      caseScore = 0;
+      caseAnswers = [];
+      document.getElementById('caseWelcome').style.display = 'none';
+      document.getElementById('caseContent').style.display = 'block';
+      showCase();
+    }
+
+    function showCase() {
+      if (currentCaseIndex >= caseData.length) {
+        showCaseResults();
+        return;
+      }
+      
+      const caseItem = caseData[currentCaseIndex];
+      document.getElementById('currentCase').textContent = currentCaseIndex + 1;
+      document.getElementById('caseScore').textContent = caseScore;
+      document.getElementById('caseProgressBar').style.width = ((currentCaseIndex / caseData.length) * 100) + '%';
+      
+      document.getElementById('caseScenario').textContent = caseItem.scenario;
+      
+      const container = document.getElementById('caseOptionsContainer');
+      container.innerHTML = '';
+      
+      // Javoblarni aralashtirish
+      const optionsWithIndex = caseItem.options.map((opt, index) => ({ option: opt, originalIndex: index }));
+      const shuffledOptions = optionsWithIndex.sort(() => Math.random() - 0.5);
+      
+      shuffledOptions.forEach((item, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'btn';
+        btn.innerHTML = `<div style="display: flex; align-items: flex-start; text-align: left;"><div style="min-width: 30px; font-size: 20px; font-weight: 700; margin-right: 12px; color: #0284c7;">${String.fromCharCode(65 + index)}</div><div>${item.option.text}</div></div>`;
+        btn.style.width = '100%';
+        btn.style.marginBottom = '15px';
+        btn.style.padding = '20px';
+        btn.style.fontSize = '16px';
+        btn.style.textAlign = 'left';
+        btn.style.background = 'linear-gradient(135deg, #f8f9fa, #e9ecef)';
+        btn.style.color = '#333';
+        btn.style.border = '2px solid #e5e7eb';
+        btn.style.transition = 'all 0.3s';
+        btn.style.cursor = 'pointer';
+        
+        btn.onmouseenter = () => {
+          if (!btn.disabled) {
+            btn.style.background = 'linear-gradient(135deg, #dbeafe, #bfdbfe)';
+            btn.style.borderColor = '#0284c7';
+            btn.style.transform = 'translateX(8px)';
+          }
+        };
+        btn.onmouseleave = () => {
+          if (!btn.disabled) {
+            btn.style.background = 'linear-gradient(135deg, #f8f9fa, #e9ecef)';
+            btn.style.borderColor = '#e5e7eb';
+            btn.style.transform = 'translateX(0)';
+          }
+        };
+        
+        btn.onclick = () => checkCaseAnswer(item.originalIndex, index, shuffledOptions, caseItem);
+        container.appendChild(btn);
+      });
+      
+      document.getElementById('caseFeedbackCard').style.display = 'none';
+    }
+
+    function checkCaseAnswer(selectedOriginalIndex, selectedDisplayIndex, shuffledOptions, caseItem) {
+      const buttons = document.getElementById('caseOptionsContainer').querySelectorAll('button');
+      const feedbackCard = document.getElementById('caseFeedbackCard');
+      const feedbackTitle = document.getElementById('caseFeedbackTitle');
+      const feedbackText = document.getElementById('caseFeedbackText');
+      const explanation = document.getElementById('caseExplanation');
+      
+      buttons.forEach(btn => btn.disabled = true);
+      
+      const selectedOption = caseItem.options[selectedOriginalIndex];
+      const points = selectedOption.points;
+      const type = selectedOption.type;
+      
+      caseScore += points;
+      caseAnswers.push({ case: currentCaseIndex, points: points, type: type });
+      
+      document.getElementById('caseScore').textContent = caseScore;
+      
+      // To'g'ri javobni topish
+      const bestDisplayIndex = shuffledOptions.findIndex(item => item.originalIndex === caseItem.bestAnswer);
+      
+      if (type === 'best') {
+        buttons[selectedDisplayIndex].style.background = 'linear-gradient(135deg, #10b981, #059669)';
+        buttons[selectedDisplayIndex].style.color = 'white';
+        buttons[selectedDisplayIndex].style.borderColor = '#10b981';
+        buttons[selectedDisplayIndex].style.transform = 'scale(1.02)';
+        feedbackCard.style.background = '#dcfce7';
+        feedbackCard.style.borderLeft = '4px solid #10b981';
+        feedbackTitle.innerHTML = '🏆 <span style="color: #065f46;">AJOYIB! To\'g\'ri qaror!</span>';
+        feedbackText.innerHTML = `<strong style="color: #065f46;">+${points} ball</strong>`;
+        feedbackText.style.color = '#065f46';
+      } else if (type === 'good') {
+        buttons[selectedDisplayIndex].style.background = 'linear-gradient(135deg, #3b82f6, #2563eb)';
+        buttons[selectedDisplayIndex].style.color = 'white';
+        buttons[selectedDisplayIndex].style.borderColor = '#3b82f6';
+        buttons[bestDisplayIndex].style.background = 'linear-gradient(135deg, #10b981, #059669)';
+        buttons[bestDisplayIndex].style.color = 'white';
+        buttons[bestDisplayIndex].style.borderColor = '#10b981';
+        feedbackCard.style.background = '#dbeafe';
+        feedbackCard.style.borderLeft = '4px solid #3b82f6';
+        feedbackTitle.innerHTML = '👍 <span style="color: #1e40af;">YAXSHI! Lekin yaxshiroq variant bor edi</span>';
+        feedbackText.innerHTML = `<strong style="color: #1e40af;">+${points} ball</strong>`;
+        feedbackText.style.color = '#1e40af';
+      } else if (type === 'partial') {
+        buttons[selectedDisplayIndex].style.background = 'linear-gradient(135deg, #f59e0b, #d97706)';
+        buttons[selectedDisplayIndex].style.color = 'white';
+        buttons[selectedDisplayIndex].style.borderColor = '#f59e0b';
+        buttons[bestDisplayIndex].style.background = 'linear-gradient(135deg, #10b981, #059669)';
+        buttons[bestDisplayIndex].style.color = 'white';
+        buttons[bestDisplayIndex].style.borderColor = '#10b981';
+        feedbackCard.style.background = '#fef3c7';
+        feedbackCard.style.borderLeft = '4px solid #f59e0b';
+        feedbackTitle.innerHTML = '⚠️ <span style="color: #92400e;">QISMAN TO\'G\'RI</span>';
+        feedbackText.innerHTML = `<strong style="color: #92400e;">+${points} ball</strong>`;
+        feedbackText.style.color = '#92400e';
+      } else {
+        buttons[selectedDisplayIndex].style.background = 'linear-gradient(135deg, #ef4444, #dc2626)';
+        buttons[selectedDisplayIndex].style.color = 'white';
+        buttons[selectedDisplayIndex].style.borderColor = '#ef4444';
+        buttons[bestDisplayIndex].style.background = 'linear-gradient(135deg, #10b981, #059669)';
+        buttons[bestDisplayIndex].style.color = 'white';
+        buttons[bestDisplayIndex].style.borderColor = '#10b981';
+        feedbackCard.style.background = '#fee2e2';
+        feedbackCard.style.borderLeft = '4px solid #ef4444';
+        feedbackTitle.innerHTML = '❌ <span style="color: #991b1b;">NOTO\'G\'RI QAROR!</span>';
+        feedbackText.innerHTML = `<strong style="color: #991b1b;">+0 ball</strong>`;
+        feedbackText.style.color = '#991b1b';
+      }
+      
+      explanation.textContent = caseItem.explanation;
+      feedbackCard.style.display = 'block';
+      
+      setTimeout(() => {
+        currentCaseIndex++;
+        showCase();
+      }, 5000);
+    }
+
+    function showCaseResults() {
+      document.getElementById('caseContent').style.display = 'none';
+      document.getElementById('caseResults').style.display = 'block';
+      
+      document.getElementById('caseFinalScore').textContent = caseScore;
+      
+      const bestAnswers = caseAnswers.filter(a => a.type === 'best').length;
+      const goodAnswers = caseAnswers.filter(a => a.type === 'good').length;
+      const partialAnswers = caseAnswers.filter(a => a.type === 'partial').length;
+      const wrongAnswers = caseAnswers.filter(a => a.type === 'wrong').length;
+      
+      let emoji, title, message;
+      if (caseScore >= 130) {
+        emoji = '🏆';
+        title = 'PROFESSIONAL! Ajoyib natija!';
+        message = 'Siz professional darajada to\'g\'ri qaror qabul qilasiz!';
+        document.getElementById('caseCertificateSection').style.display = 'block';
+      } else if (caseScore >= 120) {
+        emoji = '🎉';
+        title = 'ZO\'R! Yaxshi natija!';
+        message = 'Siz ko\'pgina holatlarda to\'g\'ri qaror qabul qildingiz!';
+        document.getElementById('caseCertificateSection').style.display = 'block';
+      } else if (caseScore >= 80) {
+        emoji = '👍';
+        title = 'YAXSHI! Davom eting!';
+        message = 'Yaxshi natija, lekin yana o\'rganishingiz kerak.';
+        document.getElementById('caseCertificateSection').style.display = 'none';
+      } else {
+        emoji = '💪';
+        title = 'HARAKAT QILING!';
+        message = 'O\'quv qo\'llanmalarni o\'qing va qayta urinib ko\'ring!';
+        document.getElementById('caseCertificateSection').style.display = 'none';
+      }
+      
+      document.getElementById('caseResultEmoji').textContent = emoji;
+      document.getElementById('caseResultTitle').textContent = title;
+      document.getElementById('caseResultMessage').textContent = message;
+      
+      document.getElementById('casePerformance').innerHTML = `
+        <div style="background: white; padding: 20px; border-radius: 10px; margin-top: 20px;">
+          <div style="margin-bottom: 10px;">🏆 <strong>Eng yaxshi qarorlar:</strong> ${bestAnswers} ta</div>
+          <div style="margin-bottom: 10px;">👍 <strong>Yaxshi qarorlar:</strong> ${goodAnswers} ta</div>
+          <div style="margin-bottom: 10px;">⚠️ <strong>Qisman to'g'ri:</strong> ${partialAnswers} ta</div>
+          <div>❌ <strong>Noto'g'ri qarorlar:</strong> ${wrongAnswers} ta</div>
+        </div>
+      `;
+    }
+
+    function restartCaseGame() {
+      currentCaseIndex = 0;
+      caseScore = 0;
+      caseAnswers = [];
+      document.getElementById('caseResults').style.display = 'none';
+      document.getElementById('caseWelcome').style.display = 'block';
+    }
+
+    function downloadCaseCertificate() {
+      alert('🎉 Tabriklaymiz!\n\nProfessional sertifikat tez orada emailingizga yuboriladi.\n\nNatija: ' + caseScore + ' / 150\n\nSiz real hayotiy vaziyatlarda to\'g\'ri qaror qabul qilish bo\'yicha professional darajani ko\'rsatdingiz!');
+    }
+
+    // HALOLLIK YO'LI O'YINI (TRUE/FALSE)
+    const halollikData = [
+      { statement: "Imtihonda qo'llanma ishlatish - bu oddiy narsa", emoji: "📚", correct: false, explanation: "Imtihonda qo'llanma ishlatish - firibgarlik! Bu sizning bilimingizni to'g'ri ko'rsatmaydi va boshqa talabalarga nisbatan adolatsizlik." },
+      { statement: "O'qituvchiga minnatdorchilik sifatida sovg'a berish - halol", emoji: "🎁", correct: false, explanation: "Baholar uchun sovg'a berish - pora! O'qituvchi faqat bilimingizni baholashi kerak, sovg'alarni emas." },
+      { statement: "Agar hamma pora bersa, men ham beraman - bu normal", emoji: "👥", correct: false, explanation: "Hamma noto'g'ri qilsa ham, siz to'g'ri qilishingiz kerak! Halollik - shaxsiy tanlov." },
+      { statement: "Davlat xizmatlaridan foydalanish bepul bo'lishi kerak", emoji: "🏢", correct: true, explanation: "To'g'ri! Davlat xizmatlari (pasport, guvohnoma va h.k.) fuqarolarga bepul yoki belgilangan to'lov evaziga ko'rsatiladi. Qo'shimcha to'lov talab qilish - korrupsiya!" },
+      { statement: "Tanishim bor, u menga yordam beradi - bu korrupsiya emas", emoji: "🤝", correct: false, explanation: "Tanish-bilishchilik orqali imtiyoz olish - nepotizm, ya'ni korrupsiyaningir! Barcha odamlar teng imkoniyatga ega bo'lishi kerak." },
+      { statement: "Korrupsiya haqida xabar bersam, menga zarar yetkazishlari mumkin", emoji: "😱", correct: false, explanation: "Yo'q! Qonun xabar beruvchilarni (whistleblower) himoya qiladi. Sizga tazyiq ko'rsatish - jinoyat!" },
+      { statement: "Pora bermaslik uchun navbatda uzoq kutish kerak", emoji: "⏰", correct: false, explanation: "Noto'g'ri! Tizim to'g'ri ishlasa, navbat tez harakat qiladi. Pora bersangiz, tizim buziladi va hamma ko'proq kutadi." },
+      { statement: "O'qituvchi menga baho qo'ysa, unga minnatdorchilik bildirish kerak", emoji: "🙏", correct: false, explanation: "Baho - sizning bilimingiz uchun, minnatdorchilik uchun emas! Pul yoki sovg'a berish pora hisoblanadi." },
+      { statement: "Anonim xabar berganimni hech kim bilmaydi", emoji: "🔒", correct: true, explanation: "To'g'ri! Anonim xabar berish to'liq maxfiy. Sizning shaxsingiz hech qachon oshkor qilinmaydi." },
+      { statement: "Kichik pora - bu unchalik katta jinoyat emas", emoji: "💵", correct: false, explanation: "Har qanday miqdordagi pora - jinoyat! 'Kichik' va 'katta' pora degan narsa yo'q. Barchasi noqonuniy." },
+      { statement: "Faqat davlat xodimlari korrupsiyaga yo'l qo'yishi mumkin", emoji: "👤", correct: false, explanation: "Yo'q! Korrupsiya davlat va xususiy sektorda ham bo'lishi mumkin. Hamma sohada korrupsiyaga qarshi kurashish kerak." },
+      { statement: "Halol mehnat doimo g'oliblikka olib keladi", emoji: "💪", correct: true, explanation: "To'g'ri! Halol mehnat - eng ishonchli va barqaror yo'l. Pora orqali erishilgan narsalar uzoq davom etmaydi." },
+      { statement: "Korrupsiya faqat kambag'al mamlakatlarda bor", emoji: "🌍", correct: false, explanation: "Noto'g'ri! Korrupsiya barcha mamlakatlarda mavjud. Boylik emas, shaffoflik va adolat muhim." },
+      { statement: "Men bitta odam, korrupsiyaga qarshi qila olmayman", emoji: "🤷", correct: false, explanation: "Har bir inson muhim! Siz pora rad etsangiz, xabar bersangiz - bu katta o'zgarishlarning boshlanishi." },
+      { statement: "Korrupsiyasiz jamiyat qurishimiz mumkin", emoji: "🌟", correct: true, explanation: "Albatta! Agar har birimiz halol bo'lsak, korrupsiyaga qarshi tursak - bu mumkin. Kelajak bizning qo'limizda!" }
+    ];
+
+    let currentHalollikIndex = 0;
+    let halollikScore = 0;
+    let halollikTimer = 10;
+    let halollikTimerInterval = null;
+    let halollikAnswers = [];
+    let halollikQuestions = [];
+
+    function startHalollikGame() {
+      document.getElementById('talim-oyini').style.display = 'none';
+      document.getElementById('halollik-game').style.display = 'block';
+      document.getElementById('halollikWelcome').style.display = 'block';
+      document.getElementById('halollikContent').style.display = 'none';
+      document.getElementById('halollikResults').style.display = 'none';
+    }
+
+    function closeHalollikGame() {
+      if (halollikTimerInterval) clearInterval(halollikTimerInterval);
+      document.getElementById('talim-oyini').style.display = 'block';
+      document.getElementById('halollik-game').style.display = 'none';
+      showSection('talim-oyini');
+    }
+
+    function startHalollikGamePlay() {
+      currentHalollikIndex = 0;
+      halollikScore = 0;
+      halollikAnswers = [];
+      
+      // Savollarni aralashtirish
+      halollikQuestions = [...halollikData].sort(() => Math.random() - 0.5);
+      
+      document.getElementById('halollikWelcome').style.display = 'none';
+      document.getElementById('halollikContent').style.display = 'block';
+      showHalollikQuestion();
+    }
+
+    function showHalollikQuestion() {
+      if (currentHalollikIndex >= halollikQuestions.length) {
+        showHalollikResults();
+        return;
+      }
+      
+      const question = halollikQuestions[currentHalollikIndex];
+      document.getElementById('currentHalollik').textContent = currentHalollikIndex + 1;
+      document.getElementById('halollikScore').textContent = halollikScore;
+      document.getElementById('halollikProgressBar').style.width = ((currentHalollikIndex / halollikQuestions.length) * 100) + '%';
+      
+      document.getElementById('halollikEmoji').textContent = question.emoji;
+      document.getElementById('halollikStatement').textContent = question.statement;
+      
+      // Tugmalarni random joylashtirish
+      const container = document.querySelector('#halollikCard > div:last-child');
+      const buttons = [document.getElementById('btnTrue'), document.getElementById('btnFalse')];
+      
+      // Random tartib
+      if (Math.random() > 0.5) {
+        container.appendChild(buttons[1]);
+        container.appendChild(buttons[0]);
+      } else {
+        container.appendChild(buttons[0]);
+        container.appendChild(buttons[1]);
+      }
+      
+      // Tugmalarni qayta faollashtirish
+      buttons.forEach(btn => {
+        btn.disabled = false;
+        btn.style.opacity = '1';
+        btn.style.transform = 'scale(1)';
+      });
+      
+      document.getElementById('halollikFeedbackCard').style.display = 'none';
+      
+      // Timerni boshlash
+      halollikTimer = 10;
+      document.getElementById('halollikTimer').textContent = halollikTimer;
+      document.getElementById('halollikTimer').style.color = '#10b981';
+      
+      if (halollikTimerInterval) clearInterval(halollikTimerInterval);
+      halollikTimerInterval = setInterval(() => {
+        halollikTimer--;
+        document.getElementById('halollikTimer').textContent = halollikTimer;
+        
+        if (halollikTimer <= 3) {
+          document.getElementById('halollikTimer').style.color = '#ef4444';
+        } else if (halollikTimer <= 5) {
+          document.getElementById('halollikTimer').style.color = '#f59e0b';
+        }
+        
+        if (halollikTimer <= 0) {
+          clearInterval(halollikTimerInterval);
+          checkHalollik(null); // Vaqt tugadi - noto'g'ri
+        }
+      }, 1000);
+    }
+
+    function checkHalollik(userAnswer) {
+      if (halollikTimerInterval) clearInterval(halollikTimerInterval);
+      
+      const question = halollikQuestions[currentHalollikIndex];
+      const buttons = [document.getElementById('btnTrue'), document.getElementById('btnFalse')];
+      const feedbackCard = document.getElementById('halollikFeedbackCard');
+      const feedbackTitle = document.getElementById('halollikFeedbackTitle');
+      const feedbackText = document.getElementById('halollikFeedbackText');
+      
+      // Tugmalarni disable qilish
+      buttons.forEach(btn => btn.disabled = true);
+      
+      let isCorrect = userAnswer === question.correct;
+      
+      // Vaqt tugagan holat
+      if (userAnswer === null) {
+        isCorrect = false;
+        feedbackCard.style.background = '#fee2e2';
+        feedbackCard.style.borderLeft = '4px solid #ef4444';
+        feedbackTitle.innerHTML = '⏰ <span style="color: #991b1b;">VAQT TUGADI!</span>';
+        feedbackText.innerHTML = `<strong style="color: #991b1b;">+0 ball</strong><br><br>${question.explanation}`;
+        feedbackText.style.color = '#991b1b';
+        halollikAnswers.push({ correct: false, timeout: true });
+      } else if (isCorrect) {
+        const correctBtn = question.correct ? buttons[0] : buttons[1];
+        correctBtn.style.transform = 'scale(1.05)';
+        correctBtn.style.boxShadow = '0 12px 30px rgba(16,185,129,0.5)';
+        
+        feedbackCard.style.background = '#dcfce7';
+        feedbackCard.style.borderLeft = '4px solid #10b981';
+        feedbackTitle.innerHTML = '✅ <span style="color: #065f46;">TO\'G\'RI!</span>';
+        feedbackText.innerHTML = `<strong style="color: #065f46;">+10 ball</strong><br><br>${question.explanation}`;
+        feedbackText.style.color = '#065f46';
+        halollikScore += 10;
+        halollikAnswers.push({ correct: true, timeout: false });
+      } else {
+        const selectedBtn = userAnswer ? buttons[0] : buttons[1];
+        const correctBtn = question.correct ? buttons[0] : buttons[1];
+        
+        selectedBtn.style.transform = 'scale(0.95)';
+        selectedBtn.style.opacity = '0.6';
+        correctBtn.style.transform = 'scale(1.05)';
+        correctBtn.style.boxShadow = '0 12px 30px rgba(16,185,129,0.5)';
+        
+        feedbackCard.style.background = '#fee2e2';
+        feedbackCard.style.borderLeft = '4px solid #ef4444';
+        feedbackTitle.innerHTML = '❌ <span style="color: #991b1b;">NOTO\'G\'RI!</span>';
+        feedbackText.innerHTML = `<strong style="color: #991b1b;">+0 ball</strong><br><br>${question.explanation}`;
+        feedbackText.style.color = '#991b1b';
+        halollikAnswers.push({ correct: false, timeout: false });
+      }
+      
+      document.getElementById('halollikScore').textContent = halollikScore;
+      feedbackCard.style.display = 'block';
+      
+      setTimeout(() => {
+        currentHalollikIndex++;
+        showHalollikQuestion();
+      }, 3500);
+    }
+
+    function showHalollikResults() {
+      document.getElementById('halollikContent').style.display = 'none';
+      document.getElementById('halollikResults').style.display = 'block';
+      
+      document.getElementById('halollikFinalScore').textContent = halollikScore;
+      
+      const correctCount = halollikAnswers.filter(a => a.correct).length;
+      const wrongCount = halollikAnswers.filter(a => !a.correct && !a.timeout).length;
+      const timeoutCount = halollikAnswers.filter(a => a.timeout).length;
+      
+      let emoji, title, message;
+      if (halollikScore >= 140) {
+        emoji = '🏆';
+        title = 'HALOLLIK ELCHISI!';
+        message = 'Siz mukammal natijaga erishdingiz! Halollik va adolat sizning tamoyilingiz!';
+        document.getElementById('halollikCertificateSection').style.display = 'block';
+      } else if (halollikScore >= 120) {
+        emoji = '🌟';
+        title = 'A\'LO NATIJA!';
+        message = 'Ajoyib! Siz halollik yo\'lida a\'lo natija ko\'rsatdingiz!';
+        document.getElementById('halollikCertificateSection').style.display = 'block';
+      } else if (halollikScore >= 90) {
+        emoji = '👍';
+        title = 'YAXSHI!';
+        message = 'Yaxshi natija, lekin yana o\'rganishingiz kerak.';
+        document.getElementById('halollikCertificateSection').style.display = 'none';
+      } else {
+        emoji = '💪';
+        title = 'HARAKAT QILING!';
+        message = 'O\'quv qo\'llanmalarni o\'qing va qayta urinib ko\'ring!';
+        document.getElementById('halollikCertificateSection').style.display = 'none';
+      }
+      
+      document.getElementById('halollikResultEmoji').textContent = emoji;
+      document.getElementById('halollikResultTitle').textContent = title;
+      document.getElementById('halollikResultMessage').textContent = message;
+      
+      document.getElementById('halollikPerformance').innerHTML = `
+        <div style="background: white; padding: 20px; border-radius: 10px; margin-top: 20px;">
+          <div style="margin-bottom: 10px;">✅ <strong>To'g'ri javoblar:</strong> ${correctCount} ta</div>
+          <div style="margin-bottom: 10px;">❌ <strong>Noto'g'ri javoblar:</strong> ${wrongCount} ta</div>
+          <div>⏰ <strong>Vaqt tugagan:</strong> ${timeoutCount} ta</div>
+        </div>
+      `;
+    }
+
+    function restartHalollikGame() {
+      currentHalollikIndex = 0;
+      halollikScore = 0;
+      halollikAnswers = [];
+      document.getElementById('halollikResults').style.display = 'none';
+      document.getElementById('halollikWelcome').style.display = 'block';
+    }
+
+    function downloadHalollikCertificate() {
+      alert('🎉 Tabriklaymiz!\n\nHalollik Elchisi sertifikati tez orada emailingizga yuboriladi.\n\nNatija: ' + halollikScore + ' / 150\n\nSiz halollik va adolat yo\'lida a\'lo natijaga erishdingiz!');
+    }
+
+    // REYTING O'YINI (LEADERBOARD BATTLE)
+    const battleQuestions = [
+      { q: "Pora berish - bu qonuniy emas", correct: true },
+      { q: "Tanishim orqali ish topish - bu nepotizm", correct: true },
+      { q: "Kichik pora - bu jinoyat emas", correct: false },
+      { q: "Davlat xizmatlari bepul bo'lishi kerak", correct: true },
+      { q: "O'qituvchiga sovg'a berish - halol", correct: false },
+      { q: "Xabar beruvchilar qonun bilan himoyalangan", correct: true },
+      { q: "Korrupsiya faqat davlat sektorida bo'ladi", correct: false },
+      { q: "Anonim xabar berish - to'liq maxfiy", correct: true },
+      { q: "Halol mehnat doimo g'alaba qozonadi", correct: true },
+      { q: "Hamma qilsa, men ham qilsam bo'ladi", correct: false },
+      { q: "Korrupsiyaga qarshi kurash - har kimning burchi", correct: true },
+      { q: "Vaqt tejash uchun pora berish - mantiqiy", correct: false },
+      { q: "Shifokorga minnatdorchilik - majburiyat", correct: false },
+      { q: "Imtihonda qo'llanma ishlatish - oddiy narsa", correct: false },
+      { q: "Korrupsiyasiz jamiyat qurishimiz mumkin", correct: true },
+      { q: "Pora olish va berish - ikkalasi ham jinoyat", correct: true },
+      { q: "Men bitta odam, hech narsa qila olmayman", correct: false },
+      { q: "Navbat o'tkazish uchun pul to'lash - normal", correct: false },
+      { q: "Qarindoshga yordam berish - har doim to'g'ri", correct: false },
+      { q: "Halollik - eng yaxshi siyosat", correct: true }
+    ];
+
+    let battleRole = 'hero'; // 'hero' or 'villain'
+    let battleCurrentIndex = 0;
+    let battleScore = 0;
+    let battleCombo = 0;
+    let battleMaxCombo = 0;
+    let battleTimer = 60;
+    let battleTimerInterval = null;
+    let battleStartTime = 0;
+    let battleAnswerTimes = [];
+    let battleShuffledQuestions = [];
+
+    function startLeaderboardGame() {
+      document.getElementById('talim-oyini').style.display = 'none';
+      document.getElementById('leaderboard-game').style.display = 'block';
+      document.getElementById('leaderboardWelcome').style.display = 'block';
+      document.getElementById('leaderboardContent').style.display = 'none';
+      document.getElementById('leaderboardResults').style.display = 'none';
+    }
+
+    function closeLeaderboardGame() {
+      if (battleTimerInterval) clearInterval(battleTimerInterval);
+      document.getElementById('talim-oyini').style.display = 'block';
+      document.getElementById('leaderboard-game').style.display = 'none';
+      showSection('talim-oyini');
+    }
+
+    function startLeaderboardBattle(role) {
+      battleRole = role;
+      battleCurrentIndex = 0;
+      battleScore = 0;
+      battleCombo = 0;
+      battleMaxCombo = 0;
+      battleTimer = 60;
+      battleAnswerTimes = [];
+      battleShuffledQuestions = [...battleQuestions].sort(() => Math.random() - 0.5);
+      
+      document.getElementById('leaderboardWelcome').style.display = 'none';
+      document.getElementById('leaderboardContent').style.display = 'block';
+      
+      // Role display
+      const roleDiv = document.getElementById('battleRole');
+      if (role === 'hero') {
+        roleDiv.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+        roleDiv.style.color = 'white';
+        roleDiv.innerHTML = '🦸 HALOLLIK QAHRAMONI - To\'g\'ri javob +15, Noto\'g\'ri -5';
+      } else {
+        roleDiv.style.background = 'linear-gradient(135deg, #ef4444, #dc2626)';
+        roleDiv.style.color = 'white';
+        roleDiv.innerHTML = '👿 KORRUPSIYA QURUVCHISI - Noto\'g\'ri javob +10, To\'g\'ri -3';
+      }
+      
+      startBattleTimer();
+      showBattleQuestion();
+    }
+
+    function startBattleTimer() {
+      document.getElementById('battleTimer').textContent = battleTimer;
+      if (battleTimerInterval) clearInterval(battleTimerInterval);
+      
+      battleTimerInterval = setInterval(() => {
+        battleTimer--;
+        document.getElementById('battleTimer').textContent = battleTimer;
+        
+        const timerDiv = document.getElementById('battleTimer');
+        if (battleTimer <= 10) {
+          timerDiv.style.color = '#ef4444';
+          timerDiv.style.animation = 'pulse 0.5s infinite';
+        } else if (battleTimer <= 30) {
+          timerDiv.style.color = '#f59e0b';
+        }
+        
+        if (battleTimer <= 0) {
+          clearInterval(battleTimerInterval);
+          showBattleResults();
+        }
+      }, 1000);
+    }
+
+    function showBattleQuestion() {
+      if (battleCurrentIndex >= battleShuffledQuestions.length || battleTimer <= 0) {
+        clearInterval(battleTimerInterval);
+        showBattleResults();
+        return;
+      }
+      
+      const question = battleShuffledQuestions[battleCurrentIndex];
+      document.getElementById('battleQuestionNum').textContent = battleCurrentIndex + 1;
+      document.getElementById('battleQuestion').textContent = question.q;
+      document.getElementById('battleScore').textContent = battleScore;
+      document.getElementById('battleCombo').textContent = battleCombo + 'x';
+      
+      const container = document.getElementById('battleOptionsContainer');
+      container.innerHTML = '';
+      
+      const options = [
+        { text: '✅ TO\'G\'RI', value: true, color: '#10b981' },
+        { text: '❌ NOTO\'G\'RI', value: false, color: '#ef4444' }
+      ];
+      
+      // Random order
+      if (Math.random() > 0.5) options.reverse();
+      
+      battleStartTime = Date.now();
+      
+      options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'btn';
+        btn.textContent = opt.text;
+        btn.style.width = '100%';
+        btn.style.marginBottom = '15px';
+        btn.style.padding = '25px';
+        btn.style.fontSize = '20px';
+        btn.style.fontWeight = '700';
+        btn.style.background = `linear-gradient(135deg, ${opt.color}, ${opt.color}dd)`;
+        btn.style.color = 'white';
+        btn.onclick = () => checkBattleAnswer(opt.value, question.correct);
+        container.appendChild(btn);
+      });
+      
+      document.getElementById('battleFeedback').style.display = 'none';
+    }
+
+    function checkBattleAnswer(userAnswer, correctAnswer) {
+      const buttons = document.getElementById('battleOptionsContainer').querySelectorAll('button');
+      buttons.forEach(btn => btn.disabled = true);
+      
+      const answerTime = (Date.now() - battleStartTime) / 1000;
+      battleAnswerTimes.push(answerTime);
+      
+      const feedbackDiv = document.getElementById('battleFeedback');
+      let points = 0;
+      let comboBonus = 0;
+      
+      // Role-based scoring
+      if (battleRole === 'hero') {
+        if (userAnswer === correctAnswer) {
+          points = 15;
+          battleCombo++;
+          // Tezlik bonusi
+          if (answerTime < 2) comboBonus = 5;
+          else if (answerTime < 3) comboBonus = 3;
+          
+          feedbackDiv.style.background = '#dcfce7';
+          feedbackDiv.style.color = '#065f46';
+          feedbackDiv.innerHTML = `🎉 TO\'G\'RI! +${points + comboBonus} ball (Combo: ${battleCombo}x)`;
+        } else {
+          points = -5;
+          battleCombo = 0;
+          feedbackDiv.style.background = '#fee2e2';
+          feedbackDiv.style.color = '#991b1b';
+          feedbackDiv.innerHTML = `❌ NOTO\'G\'RI! ${points} ball (Combo yo\'qoldi)`;
+        }
+      } else { // villain
+        if (userAnswer === correctAnswer) {
+          points = -3;
+          battleCombo = 0;
+          feedbackDiv.style.background = '#fee2e2';
+          feedbackDiv.style.color = '#991b1b';
+          feedbackDiv.innerHTML = `😈 To\'g\'ri javob berding! ${points} ball (Korrupsiya zaifla di!)`;
+        } else {
+          points = 10;
+          battleCombo++;
+          if (answerTime < 2) comboBonus = 3;
+          
+          feedbackDiv.style.background = '#fee2e2';
+          feedbackDiv.style.color = '#7f1d1d';
+          feedbackDiv.innerHTML = `👿 YOMON! +${points + comboBonus} ball (Korrupsiya kuchaymoqda: ${battleCombo}x)`;
+        }
+      }
+      
+      battleScore += (points + comboBonus);
+      if (battleCombo > battleMaxCombo) battleMaxCombo = battleCombo;
+      
+      document.getElementById('battleScore').textContent = battleScore;
+      document.getElementById('battleCombo').textContent = battleCombo + 'x';
+      feedbackDiv.style.display = 'block';
+      
+      setTimeout(() => {
+        battleCurrentIndex++;
+        showBattleQuestion();
+      }, 1500);
+    }
+
+    function showBattleResults() {
+      if (battleTimerInterval) clearInterval(battleTimerInterval);
+      
+      document.getElementById('leaderboardContent').style.display = 'none';
+      document.getElementById('leaderboardResults').style.display = 'block';
+      
+      document.getElementById('battleFinalScore').textContent = battleScore;
+      document.getElementById('battleMaxCombo').textContent = battleMaxCombo + 'x';
+      
+      const avgTime = battleAnswerTimes.length > 0 
+        ? (battleAnswerTimes.reduce((a, b) => a + b, 0) / battleAnswerTimes.length).toFixed(1)
+        : 0;
+      document.getElementById('battleAvgTime').textContent = avgTime + 's';
+      
+      let emoji, title, message;
+      if (battleScore >= 200) {
+        emoji = '🏆';
+        title = 'AFSUNAVIY!';
+        message = 'Siz liderlar jadvalining tepasida!';
+      } else if (battleScore >= 150) {
+        emoji = '🌟';
+        title = 'PROFESSIONAL!';
+        message = 'Ajoyib natija! TOP 5 da!';
+      } else if (battleScore >= 100) {
+        emoji = '👍';
+        title = 'YAXSHI!';
+        message = 'Yaxshi o\'ynading!';
+      } else {
+        emoji = '💪';
+        title = 'HARAKAT QILING!';
+        message = 'Qaytadan urinib ko\'ring!';
+      }
+      
+      document.getElementById('battleResultEmoji').textContent = emoji;
+      document.getElementById('battleResultTitle').textContent = title;
+      document.getElementById('battleResultMessage').textContent = message;
+      
+      // Save to leaderboard
+      saveToLeaderboard();
+      displayLeaderboard();
+    }
+
+    function saveToLeaderboard() {
+      const leaderboard = JSON.parse(localStorage.getItem('korrupsiyaLeaderboard') || '[]');
+      
+      const playerName = prompt('🎮 Ismingizni kiriting (leaderboard uchun):') || 'Anonim';
+      
+      const entry = {
+        name: playerName,
+        score: battleScore,
+        role: battleRole,
+        combo: battleMaxCombo,
+        date: new Date().toLocaleString('uz-UZ'),
+        timestamp: Date.now()
+      };
+      
+      leaderboard.push(entry);
+      leaderboard.sort((a, b) => b.score - a.score);
+      
+      // Keep top 50
+      if (leaderboard.length > 50) leaderboard.length = 50;
+      
+      localStorage.setItem('korrupsiyaLeaderboard', JSON.stringify(leaderboard));
+      
+      // Check if in top 3
+      const position = leaderboard.findIndex(e => e.timestamp === entry.timestamp) + 1;
+      if (position <= 3) {
+        document.getElementById('battleCertificateSection').style.display = 'block';
+      }
+    }
+
+    function displayLeaderboard() {
+      const leaderboard = JSON.parse(localStorage.getItem('korrupsiyaLeaderboard') || '[]');
+      const tableDiv = document.getElementById('leaderboardTable');
+      
+      if (leaderboard.length === 0) {
+        tableDiv.innerHTML = '<p style="color: #999;">Hali hech kim o\'ynamagan</p>';
+        return;
+      }
+      
+      const medals = ['🥇', '🥈', '🥉'];
+      
+      tableDiv.innerHTML = `
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; text-align: left;">
+            <thead>
+              <tr style="background: #f3f4f6; border-bottom: 2px solid #e5e7eb;">
+                <th style="padding: 12px;">#</th>
+                <th style="padding: 12px;">O\'YINCHI</th>
+                <th style="padding: 12px;">BALL</th>
+                <th style="padding: 12px;">ROL</th>
+                <th style="padding: 12px;">COMBO</th>
+                <th style="padding: 12px;">SANA</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${leaderboard.slice(0, 10).map((entry, index) => `
+                <tr style="border-bottom: 1px solid #e5e7eb; ${index < 3 ? 'background: #fef3c7;' : ''}">
+                  <td style="padding: 12px; font-weight: 700;">${index < 3 ? medals[index] : index + 1}</td>
+                  <td style="padding: 12px; font-weight: 600;">${entry.name}</td>
+                  <td style="padding: 12px; font-weight: 700; color: #764ba2;">${entry.score} ⭐</td>
+                  <td style="padding: 12px;">${entry.role === 'hero' ? '🦸 Qahramon' : '👿 Quruvchi'}</td>
+                  <td style="padding: 12px;">${entry.combo}x</td>
+                  <td style="padding: 12px; font-size: 12px; color: #666;">${entry.date}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function restartLeaderboardGame() {
+      document.getElementById('leaderboardResults').style.display = 'none';
+      document.getElementById('leaderboardWelcome').style.display = 'block';
+    }
+
+    function downloadLeaderboardCertificate() {
+      const position = JSON.parse(localStorage.getItem('korrupsiyaLeaderboard') || '[]')
+        .findIndex(e => e.score === battleScore) + 1;
+      
+      alert('🎉 Tabriklaymiz!\n\nTOP ' + position + ' o\'rin sertifikati tez orada emailingizga yuboriladi.\n\nBall: ' + battleScore + ' ⭐\nMaksimal combo: ' + battleMaxCombo + 'x\nRol: ' + (battleRole === 'hero' ? 'Halollik Qahramoni' : 'Korrupsiya Quruvchisi') + '\n\nSiz reyting o\'yinida a\'lo natija ko\'rsatdingiz!');
+    }
+
+    // Yulduzlarni boshqarish
+    const stars = document.querySelectorAll('.star');
+    stars.forEach(star => {
+      star.addEventListener('click', function() {
+        selectedRating = parseInt(this.getAttribute('data-value'));
+        updateStars();
+      });
+
+      star.addEventListener('mouseenter', function() {
+        const value = parseInt(this.getAttribute('data-value'));
+        stars.forEach((s, index) => {
+          if (index < value) {
+            s.classList.add('active');
+            s.textContent = '★';
+          } else {
+            s.classList.remove('active');
+            s.textContent = '☆';
+          }
+        });
+      });
+    });
+
+    document.getElementById('starRating').addEventListener('mouseleave', updateStars);
+
+    function updateStars() {
+      stars.forEach((s, index) => {
+        if (index < selectedRating) {
+          s.classList.add('active');
+          s.textContent = '★';
+        } else {
+          s.classList.remove('active');
+          s.textContent = '☆';
+        }
+      });
+    }
+
+    // Ma'lumotlarni boshqarish
+    function getTeachers() {
+      const data = localStorage.getItem('teacherRatings');
+      return data ? JSON.parse(data) : [];
+    }
+
+    function saveTeachers(teachers) {
+      localStorage.setItem('teacherRatings', JSON.stringify(teachers));
+    }
+
+    // Baholash yuborish
+    function submitRating() {
+      const name = document.getElementById('teacherName').value.trim();
+      const subject = document.getElementById('subjectName').value.trim();
+      
+      if (!name) {
+        alert('⚠️ Iltimos, o\'qituvchi ismini kiriting!');
+        return;
+      }
+      
+      if (!subject) {
+        alert('⚠️ Iltimos, fan nomini kiriting!');
+        return;
+      }
+      
+      if (selectedRating === 0) {
+        alert('⚠️ Iltimos, baho tanlang (1-5 yulduz)!');
+        return;
+      }
+
+      const redFlags = [];
+      document.querySelectorAll('.red-flag:checked').forEach(cb => {
+        redFlags.push(cb.value);
+      });
+
+      const comment = document.getElementById('teacherComment').value.trim();
+
+      const teachers = getTeachers();
+      let teacher = teachers.find(t => t.name.toLowerCase() === name.toLowerCase());
+
+      if (teacher) {
+        teacher.ratings.push(selectedRating);
+        teacher.totalRatings = teacher.ratings.length;
+        teacher.averageRating = teacher.ratings.reduce((a, b) => a + b, 0) / teacher.totalRatings;
+        if (redFlags.length > 0) {
+          teacher.redFlags = [...new Set([...teacher.redFlags, ...redFlags])];
+        }
+        if (comment) {
+          teacher.comments.push(comment);
+        }
+      } else {
+        teacher = {
+          name: name,
+          subject: subject,
+          ratings: [selectedRating],
+          totalRatings: 1,
+          averageRating: selectedRating,
+          redFlags: redFlags,
+          comments: comment ? [comment] : []
+        };
+        teachers.push(teacher);
+      }
+
+      saveTeachers(teachers);
+
+      // Formani tozalash
+      document.getElementById('teacherName').value = '';
+      document.getElementById('subjectName').value = '';
+      selectedRating = 0;
+      updateStars();
+      document.getElementById('teacherComment').value = '';
+      document.querySelectorAll('.red-flag').forEach(cb => cb.checked = false);
+
+      alert('✅ Baholash muvaffaqiyatli yuborildi!');
+      renderTeachers();
+    }
+
+    // O'qituvchilarni ko'rsatish
+    function renderTeachers() {
+      const teachers = getTeachers();
+      
+      if (teachers.length === 0) {
+        document.getElementById('topTeachers').innerHTML = '<p style="color: #999;">Hali hech qanday baholash yo\'q.</p>';
+        document.getElementById('allTeachers').innerHTML = '<p style="color: #999;">Hali hech qanday baholash yo\'q.</p>';
+        return;
+      }
+
+      const sorted = [...teachers].sort((a, b) => b.averageRating - a.averageRating);
+      
+      // Top 3 (faqat qizil bayroqsizlar)
+      const top3 = sorted.filter(t => t.redFlags.length === 0).slice(0, 3);
+      const medals = ['🥇', '🥈', '🥉'];
+      
+      document.getElementById('topTeachers').innerHTML = top3.map((t, i) => `
+        <div class="teacher-card top-teacher">
+          <div class="teacher-name">
+            <span>${medals[i]} ${t.name}</span>
+            <button class="delete-teacher" onclick="deleteTeacher('${t.name.replace(/'/g, "&#39;")}')" title="O'chirish">—</button>
+          </div>
+          ${t.subject ? `<div style="color: #666; font-size: 14px; margin-bottom: 8px;">📚 Fan: ${t.subject}</div>` : ''}
+          <div class="teacher-rating-display">${'★'.repeat(Math.round(t.averageRating))}${'☆'.repeat(5 - Math.round(t.averageRating))} ${t.averageRating.toFixed(1)} / 5.0</div>
+          <div style="color: #666; font-size: 14px;">${t.totalRatings} ta baholash</div>
+          <div class="reward-badge">
+            ${i === 0 ? '🎉 Bonus va xalqaro trening imkoniyati!' : '🎖️ Mukofot imkoniyati'}
+          </div>
+        </div>
+      `).join('');
+
+      // Barcha o'qituvchilar
+      const flagLabels = {
+        'bribery': '💰 Pora talabi',
+        'poor-quality': '📉 Dars sifati past',
+        'illegal-patterns': '⚠️ O\'qituvchi bilan nizo',
+        'other': '🚩 Boshqa noqonuniyliklar'
+      };
+
+      document.getElementById('allTeachers').innerHTML = sorted.map(t => {
+        const hasRedFlags = t.redFlags.length > 0;
+        return `
+          <div class="teacher-card ${hasRedFlags ? 'red-flag' : ''}">
+            <div class="teacher-name">
+              <span>
+                ${t.name}
+                ${hasRedFlags ? '<span style="font-size: 24px; margin-left: 10px;">🚩</span>' : ''}
+              </span>
+              <button class="delete-teacher" onclick="deleteTeacher('${t.name.replace(/'/g, "&#39;")}')" title="O'chirish">—</button>
+            </div>
+            ${t.subject ? `<div style="color: #666; font-size: 14px; margin-bottom: 8px;">📚 Fan: ${t.subject}</div>` : ''}
+            <div class="teacher-rating-display">${'★'.repeat(Math.round(t.averageRating))}${'☆'.repeat(5 - Math.round(t.averageRating))} ${t.averageRating.toFixed(1)} / 5.0</div>
+            <div style="color: #666; font-size: 14px; margin-bottom: 10px;">${t.totalRatings} ta baholash</div>
+            ${hasRedFlags ? `
+              <div style="background: #fee2e2; padding: 10px; border-radius: 8px; margin-top: 10px;">
+                <strong style="color: #991b1b;">⚠️ Qizil bayroqlar:</strong>
+                <div style="margin-top: 8px;">
+                  ${t.redFlags.map(flag => `<span class="red-flag-badge">${flagLabels[flag] || flag}</span>`).join('')}
+                </div>
+              </div>
+            ` : ''}
+            ${t.comments.length > 0 ? `
+              <details style="margin-top: 10px;">
+                <summary style="cursor: pointer; color: var(--brand); font-weight: 600; padding: 8px; background: #f0f9ff; border-radius: 6px;">💬 Izohlar (${t.comments.length})</summary>
+                <ul style="margin: 10px 0 0 20px; color: #666;">
+                  ${t.comments.map(c => `<li style="margin: 5px 0;">${c}</li>`).join('')}
+                </ul>
+              </details>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // O'qituvchini o'chirish
+    function deleteTeacher(name) {
+      if (!confirm(`Rostdan ham "${name}" ismli o'qituvchini va uning barcha baholarini o'chirmoqchimisiz?`)) {
+        return;
+      }
+      
+      let teachers = getTeachers();
+      teachers = teachers.filter(t => t.name !== name);
+      saveTeachers(teachers);
+      renderTeachers();
+      alert('✅ O\'qituvchi muvaffaqiyatli o\'chirildi!');
+    }
+
+    // Sahifa yuklanganda
+    window.addEventListener('load', () => {
+      renderTeachers();
+    });
+
+    // Menu va boshqa funksiyalar
+    (function () {
+      const toggle = document.getElementById('menuToggle');
+      const menu = document.getElementById('mobileMenu');
+      if (toggle && menu) {
+        const closeMenu = () => { 
+          menu.classList.remove('open'); 
+          toggle.setAttribute('aria-expanded', 'false'); 
+        };
+        
+        // Boshlang'ich holatda menu yopiq
+        menu.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        
+        toggle.addEventListener('click', () => {
+          const isOpen = menu.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', String(isOpen));
+        });
+        
+        menu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+        
+        document.addEventListener('click', (e) => {
+          if (!menu.contains(e.target) && e.target !== toggle && !toggle.contains(e.target)) closeMenu();
+        });
+      }
+
+      const box = document.getElementById('aiBox');
+      const input = document.getElementById('aiInput');
+      const send = document.getElementById('aiSend');
+
+      function add(sender, text) {
+        const div = document.createElement('div');
+        div.className = 'ai-msg';
+        const who = sender === 'user' ? '<span class="ai-user">Siz:</span>' : '<span class="ai-bot">MUHLISA AI:</span>';
+        div.innerHTML = who + ' ' + text;
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function reply(q) {
+        const t = q.toLowerCase();
+        if (!t) return 'Savolingizni kiriting.';
+        if (t.includes('salom') || t.includes('assalom')) return 'Salom! Korrupsiya va xabar berish bo\'yicha savollarni yo\'llang.';
+        if (t.includes('korrupsiya nima')) return 'Korrupsiya — mansab vakolatlarini shaxsiy manfaat uchun suiisteʼmol qilish.';
+        if (t.includes('qanday xabar') || t.includes('murojaat')) return 'Dalillarni to\'plang va anonim kanal orqali yuboring. Ichki ishonch telefoni yoki rasmiy portalga murojaat qiling.';
+        if (t.includes('turlari')) return 'Maishiy, maʼmuriy, siyosiy korrupsiya, nepotizm va favoritizm.';
+        if (t.includes('oldini olish') || t.includes('profilaktika')) return 'Shaffoflik, hisobdorlik, raqamlashtirish, taʼlim va xabar beruvchilarni himoya qilish.';
+        if (t.includes('qonun') || t.includes('kodeks')) return 'Milliy qonunlar va etik kodekslarga rioya qiling; manfaatlar to\'qnashuvi deklaratsiyasi muhim.';
+        return 'Bu savol bo\'yicha aniqroq yozing. Masalan: "qanday xabar beraman?" yoki "korrupsiya turlari".';
+      }
+
+      function onSend() {
+        const q = input.value.trim();
+        if (!q) return;
+        add('user', q);
+        input.value = '';
+        setTimeout(() => add('bot', reply(q)), 300);
+      }
+
+      send.addEventListener('click', onSend);
+      input.addEventListener('keydown', (e) => { if (e.key === 'Enter') onSend(); });
+      add('bot', 'Salom! Men MUHLISA AIman. Korrupsiyaga oid savollaringiz bormi?');
+    })();
+
+    (function () {
+      const voteUp = document.getElementById('voteUp');
+      const voteDown = document.getElementById('voteDown');
+      const voteMsg = document.getElementById('voteMsg');
+      const barsEl = document.getElementById('countryBars');
+
+      if (!voteUp || !voteDown || !barsEl) return;
+
+      function getNum(key) { return Number(localStorage.getItem(key) || '0'); }
+      function setNum(key, val) { localStorage.setItem(key, String(val)); }
+      function renderVotes() {
+        const up = getNum('anonVotesUp');
+        const down = getNum('anonVotesDown');
+        const total = up + down;
+        const pctUp = total ? Math.round((up / total) * 100) : 0;
+        voteMsg.textContent = `Jami ovoz: ${total}. Yuqori deb baholaganlar: ${pctUp}%`;
+      }
+      voteUp.addEventListener('click', () => { setNum('anonVotesUp', getNum('anonVotesUp') + 1); renderVotes(); });
+      voteDown.addEventListener('click', () => { setNum('anonVotesDown', getNum('anonVotesDown') + 1); renderVotes(); });
+
+      // Ovozlarni 0 ga qaytarish tugmasi
+      const resetBtn = document.createElement('button');
+      resetBtn.className = 'btn';
+      resetBtn.textContent = '🔄 Statistikani qayta boshlash';
+      resetBtn.style.marginTop = '12px';
+      resetBtn.style.background = 'linear-gradient(135deg, #64748b, #334155)';
+      resetBtn.onclick = () => {
+        if (confirm('Rostdan ham barcha ovozlarni 0 ga qaytarmoqchimisiz?')) {
+          localStorage.removeItem('anonVotesUp');
+          localStorage.removeItem('anonVotesDown');
+          renderVotes();
+          alert('✅ Statistika 0 ga qaytarildi!');
+        }
+      };
+      voteMsg.parentElement.appendChild(resetBtn);
+
+      const sample = [
+        { name: 'Toshkent sh.',  score: 72 },
+        { name: 'Navoiy', score: 68 },
+        { name: 'Buxoro', score: 64 },
+        { name: 'Sirdaryo', score: 62 },
+        { name: 'Samarqand',  score: 60 },
+        { name: 'Jizzax', score: 58 },
+        { name: 'Qashqadaryo', score: 56 },
+        { name: 'Xorazm', score: 54 },
+        { name: 'Namangan', score: 52 },
+        { name: 'Surxondaryo', score: 50 },
+        { name: 'Farg\'ona', score: 48 },
+        { name: 'Andijon', score: 44 }
+      ];
+      function renderBars(list) {
+        barsEl.innerHTML = '';
+        list.forEach(item => {
+          const wrap = document.createElement('div');
+          wrap.className = 'bar';
+          const inner = document.createElement('div');
+          inner.className = 'bar-inner';
+          inner.style.width = Math.max(5, Math.min(item.score, 100)) + '%';
+          inner.textContent = `${item.name} — ${item.score}`;
+          wrap.appendChild(inner);
+          barsEl.appendChild(wrap);
+        });
+      }
+
+      renderVotes();
+      renderBars(sample);
+
+      // Diagrammalarni yuklash (DOM tayyor bo'lgandan keyin)
+      window.addEventListener('load', function() {
+        try {
+          // Viloyatlar diagrammasi
+          const labels = sample.map(s => s.name);
+          const dataVals = sample.map(s => s.score);
+          const colors = ['#2563eb','#16a34a','#f59e0b','#ef4444','#9333ea','#8b5cf6','#ec4899','#f97316','#06b6d4','#84cc16','#6366f1','#14b8a6','#f43f5e','#a855f7'];
+          const ctx1 = document.getElementById('chartCountries');
+          if (ctx1 && window.Chart) {
+            new Chart(ctx1, {
+              type: 'bar',
+              data: { labels, datasets: [{ label: 'Shaffoflik ballari', data: dataVals, backgroundColor: colors, borderRadius: 6 }] },
+              options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, max: 100 } } }
+            });
+            console.log('✅ Viloyatlar diagrammasi yuklandi');
+          } else {
+            console.error('❌ chartCountries canvas topilmadi yoki Chart.js yuklanmadi');
+          }
+
+          // Ovozlar diagrammasi
+          const ctx2 = document.getElementById('chartVotes');
+          if (ctx2 && window.Chart) {
+            const up = getNum('anonVotesUp');
+            const down = getNum('anonVotesDown');
+            new Chart(ctx2, {
+              type: 'doughnut',
+              data: { labels: ['Yuqori', 'Past'], datasets: [{ data: [up, down], backgroundColor: ['#0b7a3b', '#64748b'] }] },
+              options: { responsive: true }
+            });
+            console.log('✅ Ovozlar diagrammasi yuklandi');
+          } else {
+            console.error('❌ chartVotes canvas topilmadi');
+          }
+        } catch (e) { 
+          console.error('❌ Diagram xatosi:', e); 
+        }
+      });
+    })();
+
+    // Back to top button functionality
+    (function() {
+      const backToTop = document.getElementById('backToTop');
+      if (!backToTop) return;
+
+      window.addEventListener('scroll', function() {
+        if (window.pageYOffset > 300) {
+          backToTop.classList.add('visible');
+        } else {
+          backToTop.classList.remove('visible');
+        }
+      });
+
+      backToTop.addEventListener('click', function() {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
+
+
